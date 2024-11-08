@@ -26,18 +26,13 @@ print(covid_data.head())
 Different columns of a dataset can contain different data types. The type of each column indicates what kinds of analyses can be performed, such as calculating total counts or averages.
 
 ```python
-# Import Pandas Library
+
 import pandas as pd
-
-# URL of the open dataset
 url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
-
-# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
 covid_data = pd.read_csv(url)
 
-# Display the first 5 rows of the dataset
-# It is always a good idea to preview a dataset immediately after importing it
-print(covid_data.head())
+# Checking data types
+covid_data.dtypes
 ```
 
 # Advantages of Using Delta Tables Over CSV for Machine Learning Models
