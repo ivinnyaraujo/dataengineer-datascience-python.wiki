@@ -18,5 +18,6 @@ url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_cov
 covid_data = pd.read_csv(url)
 
 # Display the first 5 rows of the dataset
+# It is always a good idea to preview a dataset immediately after importing it
 print(covid_data.head())
 ```
