@@ -1,0 +1,52 @@
+Python is a versatile, open-source programming language that has become one of the most popular choices in software development. Its simplicity, readability, and extensive ecosystem of libraries and frameworks make it suitable for a wide range of applications. Python is widely used across diverse domains, including web development, task automation, data analysis, and machine learning, thanks to its adaptability and powerful functionality.
+
+
+# Pandas
+The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
+
+## Data Import and Export
+
+```python
+# Import Pandas Library
+import pandas as pd
+
+# URL of the open dataset
+url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
+
+# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
+covid_data = pd.read_csv(url)
+
+# Display the first 5 rows of the dataset
+# It is always a good idea to preview a dataset immediately after importing it
+print(covid_data.head())
+```
+
+## Check Data Types
+
+Different columns of a dataset can contain different data types. The type of each column indicates what kinds of analyses can be performed, such as calculating total counts or averages.
+
+```python
+# Import Pandas Library
+import pandas as pd
+
+# URL of the open dataset
+url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
+
+# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
+covid_data = pd.read_csv(url)
+
+# Display the first 5 rows of the dataset
+# It is always a good idea to preview a dataset immediately after importing it
+print(covid_data.head())
+```
+
+# Advantages of Using Delta Tables Over CSV for Machine Learning Models
+
+* **Better Performance**: Delta tables are optimised for fast reads and writes, which makes them more efficient for handling large datasets compared to CSV files that can be slow and memory-heavy.
+* **Scalability**: Delta tables are designed to handle large-scale data and can easily scale with distributed systems like Apache Spark, making them a better choice for big data workloads.
+* **Data Integrity**: Delta tables support ACID transactions, ensuring that data is consistent and reliable, unlike CSV files which can become corrupted when modified by multiple users at once.
+* **Schema Flexibility**: Delta tables allow schema evolution, meaning you can safely add or change columns without breaking your workflow. In contrast, updating a CSV file can be cumbersome and error-prone.
+* **Version Control**: Delta supports time travel, so you can easily access previous versions of your data. This is not possible with CSV files, which lack versioning capabilities.
+* **Data Quality**: Delta tables support data validation and automatic deduplication during writes, reducing the need for manual data cleaning that often comes with working with CSV files.
+
+In short, Delta tables provide improved performance, better scalability, and greater data integrity than CSV files, making them a more practical and robust choice for machine learning projects.
