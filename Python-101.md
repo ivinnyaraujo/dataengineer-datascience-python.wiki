@@ -8,15 +8,16 @@ The Pandas library is one of the most widely used tools in data science, data an
 
 
 ```python
+# Import Pandas Library
 import pandas as pd
 
 # URL of the open dataset
 url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
 
-# Reading the CSV data from the URL
+# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
 covid_data = pd.read_csv(url)
 
-# Display the first few rows of the dataset
+# Display the first 5 rows of the dataset
 print(covid_data.head())
 ```
 
