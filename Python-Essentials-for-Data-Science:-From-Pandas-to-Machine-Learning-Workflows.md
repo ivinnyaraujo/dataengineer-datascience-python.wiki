@@ -63,25 +63,6 @@ In pandas, datasets are represented as DataFrames, which are tables containing b
 | `Sparse[float64]`   | Used for large datasets with mostly missing (sparse) data, storing only non-null values to be memory efficient.                                             | Sparse data with `NaN` values         |
 | **Period Type**      | Represents periods of time (e.g., yearly, monthly, or quarterly). Useful for time spans instead of specific timestamps.                                   | '2023-Q1', '2023-05', '2023-10'       |
 
-## Data Import and Export
-
-```python
-# Import Pandas Library
-import pandas as pd
-
-# URL of the open dataset
-url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
-
-# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
-covid_data = pd.read_csv(url)
-
-# Display the first 5 rows of the dataset
-# It is always a good idea to preview a dataset immediately after importing it
-print(covid_data.head())
-```
-
-## Data Types
-
 ### Check Data Types
 Different columns of a dataset can contain different data types. The type of each column indicates what kinds of analyses can be performed, such as calculating total counts or averages.
 
@@ -104,6 +85,24 @@ dozen_type = type(dozen)
 # show output
 dozen_type
 ```
+
+## Data Import and Export
+
+```python
+# Import Pandas Library
+import pandas as pd
+
+# URL of the open dataset
+url = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/12-31-2020.csv'
+
+# Reading the CSV data from the URL - pd.read_csv(url): This function reads the CSV data directly from the URL into a Pandas DataFrame.
+covid_data = pd.read_csv(url)
+
+# Display the first 5 rows of the dataset
+# It is always a good idea to preview a dataset immediately after importing it
+print(covid_data.head())
+```
+
 
 # Advantages of Using Delta Tables Over CSV for Machine Learning Models
 
