@@ -4,6 +4,32 @@ Python is a versatile, open-source programming language that has become one of t
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
 
+## Data Types
+
+Pandas provides a variety of data types to accommodate different kinds of data. Choosing the right data type ensures memory efficiency, better performance, and cleaner code, especially when working with large datasets. The most commonly used types in Pandas are numeric (int64, float64), strings (object), boolean (bool), and date/time (datetime64).
+
+| **Data Type**       | **Description**                                                                                                                                           | **Example**                          |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| **Numeric Types**    |                                                                                                                                                           |                                      |
+| `int64`             | Integer values                                                                                                                                           | 1, 100, -23                          |
+| `float64`           | Floating-point values                                                                                                                                     | 3.14, -0.99, 1.234e5                 |
+| `complex128`        | Complex numbers                                                                                                                                           | 3 + 4j                               |
+| **String/Object Types** |                                                                                                                                                       |                                      |
+| `object`            | General data type for text or mixed data types (e.g., strings, lists).                                                                                   | 'Alice', [1, 2, 3]                   |
+| `string`            | Efficient type specifically for string data, introduced in Pandas 1.0.                                                                                  | 'Hello', 'World'                     |
+| **Boolean Type**     |                                                                                                                                                           |                                      |
+| `bool`              | Represents binary values, typically `True` or `False`. Often used for logical operations or flags.                                                      | `True`, `False`                      |
+| **Datetime Types**   |                                                                                                                                                           |                                      |
+| `datetime64`        | Represents date and time values.                                                                                                                          | 2023-10-10 14:30:00                  |
+| `timedelta64`       | Represents the difference between two dates or times.                                                                                                   | 5 days, 2 hours                      |
+| **Categorical Type** |                                                                                                                                                           |                                      |
+| `category`          | Used for columns with a limited number of unique values, such as categorical labels. More memory-efficient for repetitive string values.                   | 'Male', 'Female', 'Red', 'Green'     |
+| **Nullable Types**   |                                                                                                                                                           |                                      |
+| `Int64`, `Float64`, `boolean` | Nullable types that allow missing values (NaN for numeric types, `None` or `NaN` for boolean).                                                        | `NaN`, `None`, `True`                |
+| **Sparse Data Types**|                                                                                                                                                           |                                      |
+| `Sparse[float64]`   | Used for large datasets with mostly missing (sparse) data, storing only non-null values to be memory efficient.                                             | Sparse data with `NaN` values         |
+| **Period Type**      | Represents periods of time (e.g., yearly, monthly, or quarterly). Useful for time spans instead of specific timestamps.                                   | '2023-Q1', '2023-05', '2023-10'       |
+
 ## Data Import and Export
 
 ```python
@@ -34,6 +60,8 @@ covid_data = pd.read_csv(url)
 # Checking data types
 covid_data.dtypes
 ```
+
+Pandas assign a data type to each column, however, these assignments aren’t always correct.
 
 # Advantages of Using Delta Tables Over CSV for Machine Learning Models
 
