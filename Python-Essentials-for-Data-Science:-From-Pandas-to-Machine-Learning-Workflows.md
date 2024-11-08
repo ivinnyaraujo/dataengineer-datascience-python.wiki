@@ -4,11 +4,11 @@ Python is a versatile, open-source programming language that has become one of t
 
 A **variable** in Python is a name that holds a value. The value can change during the program’s execution.
 
-#### Key Points:
+**Key Points:**
 - **Dynamic Typing**: don’t need to specify a type for a variable. Python automatically determines the type based on the assigned value.
 - **Reassigning Values**: the value of a variable can change at any time.
 
-#### Example:
+**Example:**
 
 ```python
 # Assigning a value to a variable
