@@ -39,6 +39,8 @@ The Pandas library is one of the most essential and widely used tools in data sc
 
 Pandas provides a variety of data types to accommodate different kinds of data. Choosing the right data type ensures memory efficiency, better performance, and cleaner code, especially when working with large datasets. The most commonly used types in Pandas are numeric (int64, float64), strings (object), boolean (bool), and date/time (datetime64).
 
+In pandas, datasets are represented as DataFrames, which are tables containing both numbers and text. The DataFrame is a special variable type in pandas used to store and manage structured data.
+
 | **Data Type**       | **Description**                                                                                                                                           | **Example**                          |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
 | **Numeric Types**    |                                                                                                                                                           |                                      |
