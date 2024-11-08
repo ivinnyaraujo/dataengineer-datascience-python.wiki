@@ -1,5 +1,36 @@
 Python is a versatile, open-source programming language that has become one of the most popular choices in software development. Its simplicity, readability, and extensive ecosystem of libraries and frameworks make it suitable for a wide range of applications. Python is widely used across diverse domains, including web development, task automation, data analysis, and machine learning, thanks to its adaptability and powerful functionality.
 
+### What is a Variable in Python?
+
+A **variable** in Python is a name that holds a value. The value can change during the program’s execution.
+
+#### Key Points:
+- **Dynamic Typing**: don’t need to specify a type for a variable. Python automatically determines the type based on the assigned value.
+- **Reassigning Values**: the value of a variable can change at any time.
+
+#### Example:
+
+```python
+# Assigning a value to a variable
+x = 10       # 'x' holds an integer
+print(x)     # Output: 10
+
+# Reassigning the value
+x = "Hello"  # Now 'x' holds a string
+print(x)     # Output: Hello
+```
+
+**Variable Naming:**
+* Must start with a letter or underscore.
+* Can contain letters, numbers, and underscores.
+* Case-sensitive (x and X are different).
+
+Example:
+```python
+my_var = 100   # Valid
+_myVar = 200   # Valid
+2var = 300     # Invalid, cannot start with a number
+```
 
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
