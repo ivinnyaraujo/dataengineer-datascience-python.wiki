@@ -80,8 +80,9 @@ covid_data = pd.read_csv(url)
 print(covid_data.head())
 ```
 
-## Check Data Types
+## Data Types
 
+### Check Data Types
 Different columns of a dataset can contain different data types. The type of each column indicates what kinds of analyses can be performed, such as calculating total counts or averages.
 
 ```python
@@ -93,8 +94,16 @@ covid_data = pd.read_csv(url)
 # Checking data types
 covid_data.dtypes
 ```
+### Assign Data Types
+Pandas assign a data type to each column, however, these assignments aren’t always correct. To assign data types to a variable:
 
-Pandas assign a data type to each column, however, these assignments aren’t always correct.
+```python
+# Assign the type of "dozen" to the variable dozen_type. The output must be a string.
+dozen_type = type(dozen)
+
+# show output
+dozen_type
+```
 
 # Advantages of Using Delta Tables Over CSV for Machine Learning Models
 
