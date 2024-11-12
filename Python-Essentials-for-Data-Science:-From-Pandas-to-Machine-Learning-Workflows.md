@@ -111,6 +111,8 @@ In Python, a method is simply a function that is attached to an object (such as 
 
 Methods help organise code by grouping related actions inside classes. They make code more readable and modular and allow to reuse of functionality easily. In short, methods are a way to tell objects what to do. Whether it's a dog barking, a car tracking how many have been created, or a calculator performing an addition — methods allow encapsulating behavior and manipulating data inside objects in an easy-to-understand way. Using a method is typically called calling the method or applying the method.
 
+Methods perform a task and return an output. For example, .head() finds the top five rows of a DataFrame and outputs them. Because methods perform tasks, they come with parentheses () that let input parameters control how the task is done.
+
 Each variable type in Python comes with built-in tools called methods, such as:
 
 * head() for displaying the first five lines of a DataFrame
@@ -135,6 +137,9 @@ DataFrame.head(n=10)
 ```
 
 While this makes the code shorter, it is always good practice to specify the parameter keywords wherever possible to make the code easier to understand.
+
+## Attributes
+Attributes, on the other hand, aren’t dynamic in this way, and so don’t take parameters (this is why they don’t have parentheses!)
 
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplifies data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
