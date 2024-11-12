@@ -32,6 +32,26 @@ _myVar = 200   # Valid
 2var = 300     # Invalid, cannot start with a number
 ```
 
+## Lists
+
+In Python, a list is a built-in data type that holds an ordered collection of items, which can be of any type (e.g., integers, strings, other lists). Lists are mutable, meaning you can modify them after creation (add, remove, or change elements).
+
+### Key Properties:
+* Ordered: Items have a defined order, and that order will not change unless you explicitly modify the list.
+* Mutable: You can change the list's contents (add, remove, modify elements).
+* Indexable: You can access elements using an index (zero-based).
+
+1. Creating a list
+Example:
+
+```python
+my_list = [1, 2, 3, 'apple', [4, 5]]
+
+# Note that each value in the list my_list has different data types
+```
+
+The elements are stored in a sequence; you access them by their index (position) in the list. Lists can store items of any data type (numbers, strings, other lists, etc.).
+
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
 
