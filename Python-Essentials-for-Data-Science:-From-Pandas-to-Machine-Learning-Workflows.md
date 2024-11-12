@@ -78,8 +78,66 @@ number_of_commands = len(commands)
 number_of_commands
 ```
 
+## Dictionary
+When working with collections of data in Python, lists and dictionaries are two commonly used data structures, each with its strengths. However, as the dataset grows, you may encounter challenges with list indexing. This is where dictionaries with key-value pairs can offer significant advantages. While lists offer fast access via indexes, searching for a specific item by value (instead of index) can be slow, requiring you to scan the entire list.
+
+Dictionaries store data as key-value pairs. The key is a unique identifier, which makes it easy to access and manage specific data without worrying about the position of each item. Accessing a value is done through its key, making lookups fast and intuitive, even for large datasets. There’s no need to remember or calculate an index.
+
+```python
+# List (inefficient for large datasets)
+employee_list = ['Alice', 'Bob', 'Charlie', 'David']
+
+# Dictionary (efficient and readable)
+employee_dict = {
+    101: 'Alice',
+    102: 'Bob',
+    103: 'Charlie',
+    104: 'David'
+}
+
+# Accessing employees by their unique ID (fast and easy)
+print(employee_dict[103])  # Output: Charlie
+
+```
+
+## What Are Methods in Python?
+
+In Python, a method is simply a function that is attached to an object (such as a list, string, or custom object you create). You can think of a method as a special function that allows you to do something with the data inside an object.
+
+**Think of a method like an action you can perform on an object. For example:**
+
+* You have a remote control (the object).
+* You can press buttons on the remote (the methods) to perform actions, like turning on the TV or changing the channel.
+
+Methods help organise code by grouping related actions inside classes. They make code more readable and modular and allow to reuse of functionality easily. In short, methods are a way to tell objects what to do. Whether it's a dog barking, a car tracking how many have been created, or a calculator performing an addition — methods allow encapsulating behavior and manipulating data inside objects in an easy-to-understand way. Using a method is typically called calling the method or applying the method.
+
+Each variable type in Python comes with built-in tools called methods, such as:
+
+* head() for displaying the first five lines of a DataFrame
+* append() for adding new elements to a list
+
+We can modify the method to display a different number of rows using the built-in parameter **_n_** (for the number of rows). We would say we have _**called**_ the **_.head()_** method and _**passed**_ the **_argument 10_** to the parameter.
+
+```python
+DataFrame.head(n=10)
+
+# All methods with keyword parameters follow the same structure
+variable.method(keyword=argument)
+```
+
+If a method only has one parameter, it isn’t strictly necessary to state the parameter name. For example, the .head() method only has the parameter n.
+
+```python
+DataFrame.head(10)
+
+#Instead of:
+DataFrame.head(n=10)
+```
+
+While this makes the code shorter, it is always good practice to specify the parameter keywords wherever possible to make the code easier to understand.
+
 # Pandas
-The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
+The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplifies data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
 
 ## Data Types
 
