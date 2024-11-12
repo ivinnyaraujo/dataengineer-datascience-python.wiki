@@ -52,6 +52,32 @@ my_list = [1, 2, 3, 'apple', [4, 5]]
 
 The elements are stored in a sequence; you access them by their index (position) in the list. Lists can store items of any data type (numbers, strings, other lists, etc.).
 
+Exercise:
+
+1. Assign a list with string entries import pandas and pd.read_csv() to the variable commands
+```python
+commands = ['import pandas','pd.read_csv()']
+commands
+```
+
+2. Modify the import pandas entry to read import pandas as pd
+```python
+commands[0] = 'import pandas as pd'
+commands
+```
+
+3. Add an entry dataframe.head() to the end of the commands list
+```python
+commands.append('dataframe.head()')
+commands
+```
+
+4. Assign the length of the commands list to the variable number_of_commands
+```python
+number_of_commands = len(commands)
+number_of_commands
+```
+
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplify data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
 
