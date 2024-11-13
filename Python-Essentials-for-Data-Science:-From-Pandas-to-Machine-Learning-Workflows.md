@@ -100,7 +100,7 @@ print(employee_dict[103])  # Output: Charlie
 
 ```
 
-## What Are Methods in Python?
+## Methods
 
 In Python, a method is simply a function that is attached to an object (such as a list, string, or custom object you create). You can think of a method as a special function that allows you to do something with the data inside an object.
 
@@ -139,7 +139,9 @@ DataFrame.head(n=10)
 While this makes the code shorter, it is always good practice to specify the parameter keywords wherever possible to make the code easier to understand.
 
 ## Attributes
-Attributes, on the other hand, aren’t dynamic in this way, and so don’t take parameters (this is why they don’t have parentheses!)
+Attributes in Python are variables that store information related to an object or class. For example, in the context of a pandas DataFrame, the attribute _dtypes_ contains the data types of the DataFrame's columns. Unlike methods, attributes are not functions; they do not require parameters or arguments to be passed. They are typically used to hold data associated with an object and can be accessed directly. Attributes are static in nature, meaning their value is not computed on-the-fly or dynamically like a method; rather, they represent predefined data stored within the object or class.
+
+
 
 # Pandas
 The Pandas library is one of the most essential and widely used tools in data science, data analysis, and machine learning. It provides powerful, flexible data structures, particularly the DataFrame, which simplifies data cleaning, exploration, analysis, and preparation for machine learning of structured data, whether working with tables, CSVs, Excel files, or SQL databases.
