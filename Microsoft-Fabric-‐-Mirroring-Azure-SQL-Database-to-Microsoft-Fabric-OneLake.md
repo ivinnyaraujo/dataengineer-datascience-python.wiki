@@ -71,7 +71,15 @@ To enable SAMI, open SQL Server in Azure Portal, navigate to the Security sectio
 
 * Create Shortcuts: Create shortcuts from the mirrored database tables to the Golden Lakehouse in a separate workspace within Microsoft Fabric.
 
+![image](https://github.com/user-attachments/assets/8efbab9e-4899-46d8-a812-6228e6dd84fa)
+> _Create Shortcuts._
 
+![image](https://github.com/user-attachments/assets/f20dc0da-fe01-4cf5-babf-a9472a3c94ee)
+
+
+* **Access Fabric Mirrored Data in Power BI from OneLake**
+
+![image](https://github.com/user-attachments/assets/ff84258d-5466-4d9a-9a0a-f57ac5c6ed20)
 
 
 ***
