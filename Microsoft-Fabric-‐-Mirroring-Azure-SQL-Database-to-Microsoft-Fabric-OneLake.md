@@ -21,6 +21,17 @@ To enable SAMI, open SQL Server in Azure Portal, navigate to the Security sectio
 ![image](https://github.com/user-attachments/assets/d64d55fb-7079-4b0b-bfb0-346ced18a15d)
 > _Enable SAMI in Azure Portal._
 
+## Steps to Mirroring Azure Database 
+
+* **Open the Fabric Dashboard**: Log in to your Microsoft Fabric environment and navigate to the Fabric dashboard.
+
+* **Create a New Item**: On the dashboard, locate and click on the "New Item" button, usually found at the top or within the navigation panel.
+
+* **Select _Mirrored Azure SQL Database_**: From the list of available options, choose "Mirrored Azure SQL Database" to initiate the process of mirroring your Azure SQL database.
+
+![image](https://github.com/user-attachments/assets/56028c25-dac6-41bc-b492-c92085462f9b)
+
+![image](https://github.com/user-attachments/assets/4684ea3a-26fa-47a2-8dda-ef5bcba92874)
 
 
 ***
