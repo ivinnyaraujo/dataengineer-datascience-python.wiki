@@ -16,6 +16,12 @@ Note that the _**System Assigned Managed Identity (SAMI)**_ of the Azure SQL log
 
 ![image](https://github.com/user-attachments/assets/1aca9f65-3121-4f7b-9e3a-af00cb4ee4c5)
 
+To enable SAMI, open SQL Server in Azure Portal, navigate to the Security section in the resource menu, select **_Identity_**, and select _**Status**_ to _**On**_. Be sure to save the changes made.
+
+![image](https://github.com/user-attachments/assets/d64d55fb-7079-4b0b-bfb0-346ced18a15d)
+> _Enable SAMI in Azure Portal._
+
+
 
 ***
 > Sources:
