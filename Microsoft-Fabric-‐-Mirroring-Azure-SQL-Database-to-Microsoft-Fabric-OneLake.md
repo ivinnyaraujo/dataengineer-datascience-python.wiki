@@ -82,6 +82,9 @@ To enable SAMI, open SQL Server in Azure Portal, navigate to the Security sectio
 
 ![image](https://github.com/user-attachments/assets/ff84258d-5466-4d9a-9a0a-f57ac5c6ed20)
 
+### Limitations:
+
+Refer to [Limitations and behaviors in Microsoft Fabric mirrored databases from Azure SQL Database (Preview)](https://learn.microsoft.com/en-us/fabric/database/mirrored-database/azure-sql-database-limitations) to know current limitations.
 ***
 > Sources:
 * [Mirroring Azure SQL Database (Preview)](https://learn.microsoft.com/en-gb/fabric/database/mirrored-database/azure-sql-database)
