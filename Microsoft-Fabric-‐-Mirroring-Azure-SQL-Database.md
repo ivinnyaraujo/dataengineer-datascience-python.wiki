@@ -7,6 +7,8 @@ Leveraging Fabric's Delta tables in Power BI can also significantly improve repo
 * **Scalability**: OneLake can handle large datasets seamlessly, allowing for scalability as data volumes grow without impacting performance.
 * **Cost Efficiency**: Delta tables are designed for analytical workloads, which can lead to reduced query costs compared to Azure SQL.
 
+![image](https://github.com/user-attachments/assets/598a2760-d66a-4ccd-9cd2-0e6163ea4987)
+> Mirroring items in Fabric: (1) Mirrored database item; (2) SQL analytics endpoint; (3) Default semantic model.
 
 
 
