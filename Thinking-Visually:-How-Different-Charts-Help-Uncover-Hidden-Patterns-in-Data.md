@@ -7,7 +7,7 @@ In data science, visualisation is not only a powerful communication tool but als
 This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using this R Notebook.
 
 ## Tools & Libraries
-New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers over X cases between 2017 and 2024. To process and analyse it, we used R Studio with the following key libraries:
+New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers over X cases between 2017 and 2024. To process and analyse it, it was used R Studio with the following key libraries:
 
 * ggplot2 – for creating a range of graphics
 * readr – for efficient and fast data import
