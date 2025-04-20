@@ -1,6 +1,6 @@
 ## Why Data Visualisation Matters
 
-In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, detection trends, and generating insights, using the right type of visualisation can make all the difference.
+In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, detecting trends, and generating insights, using the right type of visual can make all the difference.
 
 This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using this R Notebook.
 
