@@ -1,8 +1,8 @@
 ## Why Data Visualisation Matters
 
-In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help us communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, trend detection, and generating insights, using the right type of visualisation can make all the difference.
+In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, detection trends, and generating insights, using the right type of visualisation can make all the difference.
 
-This wiki shows how different graphic types can be used to aggregate and analyse patterns in data. While the dataset used here is crime in New Zealand, the methods apply broadly to a range of analyses. All code was written in R using open-source libraries and can be replicated using this R Notebook.
+This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using this R Notebook.
 
 ## Tools & Libraries
 New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers over X cases between 2017 and 2024. To process and analyse it, we used R Studio with the following key libraries:
@@ -22,10 +22,10 @@ The first chart is a bar plot showing the number of victimisation cases per year
 ## Understanding Data Distributions
 ### Histogram: Distribution of Victimisation Counts
 
-Histograms helps us understand the shape of the data across years — in this case, showing that the distribution is right-skewed. They reveal whether data is normally distributed or skewed, helping guide the choice of further statistical analysis. The skew here suggests some years (like 2022) had unusually high victimisation counts.
+A histogram provides a visual summary of numerical data by grouping values into bins and displaying their frequencies. This reveals key distribution characteristics, such as normality or skewness of the data, guiding appropriate statistical methods. In this analysis, the histogram below illustrates how crime victimisation trends vary across years. The right-skewed distribution indicates that certain years (notably 2022) had significantly higher victimisation counts, highlighting potential outliers or shifts in underlying patterns.
 
 ![image](https://github.com/user-attachments/assets/bc7d7607-e261-4244-b328-d27310e808f7)
-> _The data shows an average crime victimisation count of 259,194.6, with a median of 255,948, indicating a right-skewed distribution (skewness = 0.8). This skewness indicates some years had higher victimisation rates, such as 2022 and 2024 peaks, possibly linked to post-COVID-19 conditions and global geopolitical events._
+> _With a mean of 259,194.6 and a median of 255,948, the distribution is moderately right-skewed (skewness = 0.8). This suggests that a few years, such as 2022 and 2024, had a significantly higher victimisation count than average._
 
 ## Comparing Categories Across Time and Locations
 ### Stacked Bar Chart: Victimisation by Region Over Time
@@ -43,7 +43,7 @@ This multi-line chart plots regional trends separately, highlighting growth or d
 
 ## Exploring Categorical Breakdowns
 ### Grouped Bar Chart: Crime Type by Region
-To understand the type of crime prevalent in each region, a grouped bar chart was used. This reveals spatial differences in offence types. Categorical breakdowns are essential for targeted strategies. They highlight whether a region deals more with theft, assaults, or property crimes.
+A grouped bar chart was used to compare the prevalence of different crime types across regions. This reveals differences in offence types across regions. Categorical breakdowns are essential for targeted strategies. They highlight whether a region deals more with theft, assaults, or property crimes.
 
 ![image](https://github.com/user-attachments/assets/23b9a401-51ae-4322-8070-deebcb6a0835)
 > Counties/Manukau leads in theft from retail premises crimes and serious assault resulting in injury.
@@ -66,7 +66,7 @@ A box plot was used to analyse and compare the top three crime types across the 
 
 ## Summary
 
-Visualisations are more than just pretty graphics, especially when working with big data, they help us to spot trends and outliers faster, identify relationships between variables, and communicate findings clearly to non-technical audiences.
+Visualisations are more than just pretty graphics, especially when working with big data, they help spot trends and outliers faster, identify relationships between variables, and communicate findings clearly to non-technical audiences.
 
 Each graphic serves a specific purpose, from showing overall trends (bar/line charts), exploring distributions (histogram/box plots), to examining categorical comparisons (stacked/grouped bars). Choosing the right chart is crucial to understanding your data and, ultimately, helping stakeholders to make informed decisions.
 
