@@ -16,7 +16,7 @@ New Zealand Police’s [Victimisation Demographics dataset](https://www.police.g
 
 ## Visualising Aggregated Annual Trends
 ### Bar Chart: Total Victimisation by Year
-The first chart is a bar plot showing the number of victimisation cases per year. This is a simple but effective way to spot macro-level trends. Bar charts make it easy to compare totals across categories (in this case, years). Peaks in 2022 and 2024 stand out clearly, indicating possible external factors driving higher crime.
+The first chart is a bar plot showing the number of victimisation cases per year across all regions. This is a simple but effective way to spot macro-level trends. Bar charts make it easy to compare totals across categories (in this case, years). Peaks in 2022 and 2024 stand out clearly, indicating possible external factors driving higher crime.
 
 ![image](https://github.com/user-attachments/assets/e62457f5-ad2b-441b-9b36-e3ca4cf03ed7)
 > _2022 recorded the highest number of cases, which may reflect the socio-economic conditions post-COVID-19._
