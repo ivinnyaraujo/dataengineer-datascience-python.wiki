@@ -46,7 +46,7 @@ This multi-line chart plots regional trends separately, highlighting growth or d
 A grouped bar chart was used to compare the prevalence of different crime types across regions. This reveals differences in offence types across regions. Categorical breakdowns are essential for targeted strategies. They highlight whether a region deals more with theft, assaults, or property crimes.
 
 ![image](https://github.com/user-attachments/assets/23b9a401-51ae-4322-8070-deebcb6a0835)
-> Counties/Manukau leads in theft from retail premises crimes and serious assault resulting in injury.
+> _Counties/Manukau leads in theft from retail premises crimes and serious assault resulting in injury._
 
 ### Multi-Line Plot: Crime Type Trends in Top Regions
 Used to track the most common crime types over time in the top five regions with higher counts. Seeing how crime types evolve year by year gives context to policy or economic shifts. For instance, a spike in retail theft in 2022 could be aligned with higher economic pressure post-COVID.
@@ -77,5 +77,5 @@ Each graphic serves a specific purpose, from showing overall trends (bar/line ch
 
 * Notebook with full R code
 
-### Disclaimer:
-> Please note that this article is intended to demonstrate the application of various visual types in data science. It does not aim to provide a comprehensive interpretation of the dataset used. For official statistics and more detailed analysis, visit the [New Zealand Police Victimisations Demographics portal](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics).
+> ### Disclaimer:
+_Please note that this article is intended to demonstrate the application of various visual types in data science. It does not aim to provide a comprehensive interpretation of the dataset used. For official statistics and more detailed analysis, visit the [New Zealand Police Victimisations Demographics portal](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics)._
