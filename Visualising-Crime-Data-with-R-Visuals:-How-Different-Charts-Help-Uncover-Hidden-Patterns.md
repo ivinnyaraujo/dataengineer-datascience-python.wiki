@@ -1,12 +1,11 @@
 ## Why Data Visualisation Matters
 
-In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help us communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, trend detection, and generating insight, using the right type of visualisation can make all the difference.
+In the age of big data, making sense of complex datasets is a key skill, and that’s where visualisation comes in. Graphical representations of data help us communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, trend detection, and generating insights, using the right type of visualisation can make all the difference.
 
-This wiki shows how different graph types can be used to aggregate and analyse large-scale public safety data. While the dataset used here is crime in New Zealand, the methods apply broadly to a range of analyses. I used open-source data from the New Zealand Police’s Victimisations Demographics dataset. The visualisations were created using R - The full code is available in this R Notebook.
-
+This wiki shows how different graph types can be used to aggregate and analyse large-scale public safety data. While the dataset used here is crime in New Zealand, the methods apply broadly to a range of analysis. All code was written in R using open-source libraries and can be replicated using this R Notebook.
 
 ## Tools & Libraries
-The data covers over X cases between 2017 and 2024. To process and analyse it, we used R Studio with the following key libraries:
+New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers over X cases between 2017 and 2024. To process and analyse it, we used R Studio with the following key libraries:
 
 * ggplot2 – for creating a range of graphics
 * readr – for efficient and fast data import
