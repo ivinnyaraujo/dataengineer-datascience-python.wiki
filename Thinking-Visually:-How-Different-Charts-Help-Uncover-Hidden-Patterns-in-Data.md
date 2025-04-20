@@ -70,7 +70,7 @@ _Theft (excluding motor vehicles): stable overall, but Canterbury has the highes
 
 Visualisations are more than just pretty graphics, especially when working with big data, they help spot trends and outliers faster, identify relationships between variables, and communicate findings clearly to non-technical audiences.
 
-Each graphic serves a specific purpose, from showing overall trends (bar/line charts), exploring distributions (histogram/box plots), to examining categorical comparisons (stacked/grouped bars). Choosing the right chart is crucial to understanding your data and, ultimately, helping stakeholders to make informed decisions.
+Each graphic has its specific purpose, from showing overall trends (bar/line charts), exploring distributions (histogram/box plots), to examining categorical comparisons (stacked/grouped bars). Choosing the right chart is crucial to understanding the data and helping stakeholders to make informed decisions.
 
 ## Resources
 * Dataset: New Zealand Police Open Data, [Victimisations demographics](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics)
