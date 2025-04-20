@@ -59,10 +59,10 @@ Used to track the most common crime types over time in the top five regions with
 A box plot was used to analyse and compare the top three crime types across the five regions with the highest victimisation counts. The box plot displays key statistical measures, including median values, interquartile ranges (IQR), and outliers. By illustrating the central tendency, spread, and skewness of the data, these graphics provide insights into the patterns of crime types across regions, allowing for quick comparison of distribution patterns, highlighting regions with higher crime dispersion or unusual trends that may require further investigation.
 
 ![image](https://github.com/user-attachments/assets/d8e6cd11-0121-4a19-9f75-1088879c418d)
-> Auckland City, Canterbury, Counties/Manukau, and Waikato show high variability (wide IQR).
-> Waikato & Counties/Manukau have outliers, indicating surges in specific years.
-> All regions have right-skewed distributions (median near Q1), meaning most years have lower counts with occasional spikes.
-> Theft (excluding motor vehicles): stable overall, but Canterbury has the highest median and variability. Other regions show narrower distributions, suggesting consistent incident rates over time.
+_> Auckland City, Canterbury, Counties/Manukau, and Waikato show high variability (wide IQR)._
+_> Waikato & Counties/Manukau have outliers, indicating surges in specific years._
+_> All regions have right-skewed distributions (median near Q1), meaning most years have lower counts with occasional spikes._
+_> Theft (excluding motor vehicles): stable overall, but Canterbury has the highest median and variability. Other regions show narrower distributions, suggesting consistent incident rates over time._
 
 ## Summary
 
