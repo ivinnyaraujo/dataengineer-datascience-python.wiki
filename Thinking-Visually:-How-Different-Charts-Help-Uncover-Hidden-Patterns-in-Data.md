@@ -1,8 +1,8 @@
 ## Why Data Visualisation Matters
 
-In the age of big data, making sense of complex datasets is a key skill, and that is where visualisation comes in. Graphical representations of data help communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, detecting trends, and generating insights, using the right type of visual can make all the difference.
+In the age of big data, making sense of complex datasets is key, and that is where visualisation comes in. Graphical representations of data help aggregate and communicate findings clearly and reveal patterns and outliers that might be missed in tabular views. For data mining, detecting trends, and generating insights, using the most appropriate visual can make all the difference.
 
-In the field of data science, visualisation is not only a powerful communication tool but also a core part of exploratory data analysis, helping data professionals to uncover relationships, validate hypotheses, and guide decision-making at early stages of the analysis. The ability to translate raw data into intuitive visuals is critical for building models, explaining results to stakeholders, and enabling evidence-based decision making.
+In data science, visualisation is not only a powerful communication tool but also a critical part of exploratory data analysis. During the early stages of modelling, visual techniques allow data professionals to quickly identify patterns, outliers, and relationships between variables — an essential step in selecting the most appropriate statistical methods for analysis. The ability to turn raw data into clear, intuitive visuals is also essential for explaining results to stakeholders and building effective dashboards for non-technical users.
 
 This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using this R Notebook.
 
