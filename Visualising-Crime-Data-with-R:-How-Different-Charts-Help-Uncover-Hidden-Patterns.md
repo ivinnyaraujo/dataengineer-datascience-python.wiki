@@ -4,15 +4,15 @@ In the age of big data, making sense of complex datasets is key, and that is whe
 
 In data science, visualisation is not only a powerful communication tool but also a critical part of exploratory data analysis. During the early stages of modelling, visual techniques allow data professionals to quickly identify patterns, outliers, and relationships between variables — an essential step in selecting the most appropriate statistical methods for analysis. The ability to turn raw data into clear, intuitive visuals is also essential for explaining results to stakeholders and building effective dashboards for non-technical users.
 
-This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using this R Notebook.
+This wiki demonstrates how different visualisation types can aggregate and reveal crime trends across different regions of New Zealand between 2017 and 2024. While the analysis focuses on crime data, the methods are broadly applicable to other datasets. All code was developed in R using open-source libraries and is reproducible using [this R notebook](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/Visualising%20Crime%20Data%20with%20R%20-%20How%20Different%20Charts%20Help%20Uncover%20Hidden%20Patterns.zip).
 
 ## Tools & Libraries
-New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers over X cases between 2017 and 2024. To process and analyse it, it was used R Studio with the following key libraries:
+New Zealand Police’s [Victimisation Demographics dataset](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics) was used. The data covers victimisation cases between 2017 and 2024. To process and analyse it, it was used R Studio with the key libraries:
 
-* ggplot2 – for creating a range of graphics
-* readr – for efficient and fast data import
-* e1071 – to calculate skewness, helping us understand the shape of distributions
-* moments – to calculate additional statistical moments like kurtosis
+* library(tidyverse)    # Includes ggplot2, dplyr, tidyr, etc.
+* library(janitor)      # For clean data
+* library(scales)       # For formatting numbers
+* library(e1071)        # For skewness calculation
 
 ## Visualising Aggregated Annual Trends
 ### Bar Chart: Total Victimisation by Year
@@ -75,9 +75,7 @@ Each graphic has its specific purpose, from showing overall trends (bar/line cha
 ## Resources
 * Dataset: New Zealand Police Open Data, [Victimisations demographics](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics)
 
-* R Libraries: ggplot2, readr, e1071, moments
-
-* Notebook with full R code
+* [R Notebook with Source Code](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/Visualising%20Crime%20Data%20with%20R%20-%20How%20Different%20Charts%20Help%20Uncover%20Hidden%20Patterns.zip)
 
 > ### Disclaimer:
 _Please note that this article is intended to demonstrate the application of various visual types in data science. It does not aim to provide a comprehensive interpretation of the dataset used. For official statistics and more detailed analysis, visit the [New Zealand Police Victimisations Demographics portal](https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz/victimisations-demographics)._
