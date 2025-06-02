@@ -229,9 +229,8 @@ cat("The predicted color is:", predicted_color, "\n")
 
 ## Part B: Colour Classification using Discriminant Analysis
 
-**Objective**: Classify colour names from RGB values (with *G=0*) using reduced-dimensionality input (*R*, *B*)  
+**Goal**: Classify colour names from RGB values (with *G=0*) using reduced-dimensionality input (*R*, *B*)  
 
-**Methodology**:  
 - Applied **Quadratic Discriminant Analysis (QDA)** to model non-linear decision boundaries in colour space. QDA is the most suited for this classification task because it accounts for non-linear boundaries between color categories. Unlike Linear Discriminant Analysis that assumes uniform variance across classes and linear separability, the QDA model allows each class to have its own covariance structure. Transitions between colors in the (R, B) space don't follow a linear pattern, so the QDA provides flexibility in capturing these variations and establishing adaptive decision boundaries.
 - Achieved **95% classification accuracy** with robust per-class performance
 - Plotted decision boundaries to visualise effective separation of colour categories 
