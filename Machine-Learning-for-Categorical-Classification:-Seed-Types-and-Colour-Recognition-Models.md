@@ -1,4 +1,4 @@
-[This project](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/R%20-%20Logistic%20Regression%20%26%20Discriminant%20Analysis.zip) employs supervised machine learning techniques to address two distinct classification challenges:
+[This project](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/R%20-%20Logistic%20Regression%20%26%20Discriminant%20Analysis.zip) employs supervised machine learning techniques to address two distinct classification use cases:
 
 1. **Binary classification** of pumpkin seeds using logistic regression  
 2. **Multiclass colour recognition** using discriminant analysis 
