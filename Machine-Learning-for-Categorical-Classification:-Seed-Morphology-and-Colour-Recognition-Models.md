@@ -210,21 +210,24 @@ cat("The predicted color is:", predicted_color, "\n")
 
 </details>
 
+## Feature Engineering
+> _Feature engineering is the process of transforming raw data into meaningful variables that enhance a model's predictive performance. It involves selecting, modifying, or creating new features to improve classification accuracy, such as handling missing data through imputation, scaling numerical values for consistency, encoding categorical variables into numerical representations, and generating interaction terms to capture complex relationships. By refining relevant attributes, feature engineering helps models identify patterns more effectively._
+
 ## Part A: Seed Classification via Logistic Regression
 
 **Goal**: Automatically differentiate between *Çerçevelik* and *Ürgüp Sivrisi* pumpkin varieties using morphological features.
 
-- Conducted feature engineering (e.g., Eccentricity, Solidity) to enhance class separability  
+- Conducted feature engineering to enhance class separability  
 - Implemented and compared **binary logistic regression (GLM)** with **multinomial regression**, selecting GLM for its interpretability (88.4% accuracy)  
 - Optimised classification thresholds through **ROC curve analysis** (optimal threshold = 0.44) to minimise Type I/II errors  
-- Identified *Eccentricity*, *Solidity*, and *Equivalent Diameter* as the most significant predictors to classify seed types
+- Identified the most significant predictors to classify seed types
 
-**Results**: The GLM model using all attributes t classify seed types presented 88.4% of accuracy to classify seed types.
+**Results**: The GLM model using all attributes to classify seed types presented 88.4% of accuracy.
 
 ![image](https://github.com/user-attachments/assets/1b3a440a-5e60-4244-9a60-5764f97bf7d2)
 
 
-## Part B: Colour Classification via Discriminant Analysis
+## Part B: Colour Classification using Discriminant Analysis
 
 **Objective**: Classify colour names from RGB values (with *G=0*) using reduced-dimensionality input (*R*, *B*)  
 
@@ -239,13 +242,13 @@ cat("The predicted color is:", predicted_color, "\n")
 
 ## Technical Notes
 
-- **Data Preparation**: Explicit factor encoding of categorical responses to ensure proper model interpretation  
+- **Data Preparation**: Explicit factor encoding of categorical responses to ensure proper model interpretation. Explicit factor encoding ensures proper model interpretation by converting categorical text labels (like "red"/"blue") into predefined, numerically-indexed categories that machine learning algorithms can correctly process
 - **Algorithm Selection**: Rigorous comparison of model complexity versus generalisability  
 - **Performance Validation**: Comprehensive evaluation using balanced accuracy, ROC analysis, and confusion matrices  
 
 ## Conclusion
 
-This projects shows the importance of feature selection, algorithm choice, and threshold optimisation when developing classification models. It also covers the importance of balance accuracy requirements with implementation constraints. It shows how optimal model performance is governed by three key factors:
+This projects shows the importance of feature selection, algorithm choice, and threshold optimisation when developing classification models. It also covers the importance of balance accuracy requirements with implementation constraints. It shows how optimal model performance is influenced by three key factors:
 * Problem constraints (binary vs. multiclass classification requirements)
 * Data topology (linear vs. non-linear feature separability)
 * Computational trade-offs (model complexity vs. interpretability needs)
