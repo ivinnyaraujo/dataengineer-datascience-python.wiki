@@ -1,6 +1,6 @@
 In the fast-paced world of data science and engineering, integrating AI into data workflows for data enrichment has become a necessity rather than a strategic business advantage. To facilitate this process, data professionals can now leverage Microsoft Fabric's recently introduced suite of [AI Functions](https://learn.microsoft.com/en-us/fabric/data-science/ai-functions/configuration) that enable enriching and transforming data using large language models (LLMs) with just a few lines of code. Whether classifying text or detecting sentiment, these functions simplify data workflows and empower teams to extract deeper insights from their data.
 
-One particularly relevant use case for using AI functions is the analysis of text data. Text often contains a wealth of information, from emotions and opinions to facts and context, but its unstructured nature makes it challenging to analyse at scale. AI functions help address this by extracting and categorising key elements, making the data more structured, interpretable, and actionable. For instance, **`ai.classify`** can be configured to assign custom labels to text inputs. While it returns categorical outputs, these can be easily mapped to numerical values, enabling seamless integration with dashboards, KPIs, or statistical models for deeper quantitative analysis.
+One particularly relevant use case for using AI functions is the analysis of text data. Text often contains a wealth of information, from emotions and opinions to facts and context, but its unstructured nature makes it challenging to analyse at scale. AI functions help address this by extracting and categorising key elements, making the data more structured, interpretable, and actionable. For instance, **`ai.classify`** can be configured to assign custom labels to text inputs. While it returns categorical outputs, these can be mapped to numerical values, enabling seamless integration with dashboards, KPIs, or statistical models for quantitative analysis.
 
 
 
@@ -9,7 +9,7 @@ One particularly relevant use case for using AI functions is the analysis of tex
 To demonstrate the practical use of these functions, this article showcases the [**`ai.analyze_sentiment`**](https://learn.microsoft.com/en-us/fabric/data-science/ai-functions/analyze-sentiment) function within a Microsoft Fabric notebook to evaluate customer satisfaction for a clothing store, based on text feedback collected throughout 2024.
 
 ![image](https://github.com/user-attachments/assets/8eeec42b-2afd-412a-b1ff-b919feb7b2b6)
-> _Text data from a mock sample that was used to create categorical fields using AI functions to classify customer sentiment. custom_satisfaction_comment is the original text; sentiment: AI fucntion sentiment analysis output; sentiment_category: mapped attributes to custom categories to make it more business friendly_
+> _Text data from a mock sample that was used to create categorical fields using AI functions to classify customer sentiment. **custom_satisfaction_comment**: is the original text; **sentiment**: AI function sentiment analysis output; **sentiment_category**: mapped attributes to custom categories to make it more business-friendly_
 
 <br>
 
@@ -108,10 +108,10 @@ plt.show()
 
 <br>
 
-By visualising sentiment over time, the business can identify which months show higher or lower customer satisfaction and investigate the underlying causes. For instance, lower satisfaction during peak seasons may indicate a need to hire additional staff or improve service processes. These insights support data-driven decisions that enhance both customer experience and operational efficiency. Moreover, this process can be fully automated within a data pipeline, allowing new feedback records to be continuously analysed for sentiment as they are added to the dataset—ensuring insights remain current, relevant, and actionable at all times.
+By visualising sentiment over time, the business can identify which months show higher or lower customer satisfaction and investigate the underlying causes. For instance, lower satisfaction during peak seasons may indicate a need to hire additional staff or improve service processes. These insights support data-driven decisions that enhance both customer experience and operational efficiency. Moreover, this process can be fully automated within a data pipeline, allowing new feedback records to be continuously analysed for sentiment as they are added to the dataset, ensuring insights remain current, relevant, and actionable at all times.
 
 ![image](https://github.com/user-attachments/assets/ef994430-672a-4b0b-9af6-8c61baa9c294)
-> _This bar chart shows the percentage distribution of customer sentiment across each month of 2024, based on customer text feedback collected from a clothing store. After classifying the text data into four sentiment categories, the results are visualised to better analyze and understand trends over time._
+> _This bar chart shows the percentage distribution of customer sentiment across each month of 2024, based on customer text feedback collected from a clothing store. After classifying the text data into four sentiment categories, the results are visualised to better analyse and understand trends over time._
 
 
 <br>
