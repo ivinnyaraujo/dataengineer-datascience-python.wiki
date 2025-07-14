@@ -1,0 +1,102 @@
+# Introduction
+
+Applied data science is a powerful tool for identifying trends, evaluating patterns, and forecasting trends from historical data. When applied to forecasting models, it allows organisations to make datadecisions to optimise resources and adapt to changing conditions with evidence-based confidence.
+
+Linear regression is a fundamental predictive technique in statistical modelling. A **simple linear regression (SLR)** model relates a dependent variable to a single independent variable, while a **multiple linear regression (MLR)** model expands this relationship to incorporate two or more predictors, offering improved flexibility and accuracy by capturing the influence of multiple features.
+
+In this tutorial, we apply both **SLR** and **MLR** to forecast bike rental demand, using a publicly available dataset from Fanaee-T & Gama (2013). The dataset contains information about daily bike rentals, weather conditions, and temporal variables. We'll perform exploratory analysis, build and assess multiple regression models, visualise results, and interpret the findings. The source data can be downloaded here [bike_dataset](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/bike_dataset.csv).
+
+# Loading the Dataset and Creating Train-Test Split
+
+We split the dataset into 80% training and 20% testing data.
+
+```r
+bike_dataset <- read.csv("bike_dataset.csv")
+
+set.seed(123)
+sample_index <- sample(1:nrow(bike_dataset), 0.8 * nrow(bike_dataset))
+train_data <- bike_dataset[sample_index, ]
+test_data <- bike_dataset[-sample_index, ]
+
+```
+
+# Predicting Demand by Temperature
+
+A linear regression model of type cnt = b0 + b1 * temp is trained to predict bike rental demand (cnt) using temperature (temp) as the only predictor and the results are visualised on a graphic.
+
+* b0 is the intercept (the predicted value when x=0, in this case, the predicted number of bike rentals (cnt) when the temperature (temp) is 0°C)
+
+* b1 is the slope coefficient (how much y changes for a 1 unit increase in x, in this case, average change in bike rentals (cnt) for each 1°C increase in temperature (temp))
+
+```r
+model_temp <- lm(cnt ~ temp, data = train_data)
+summary(model_temp)
+
+```
+
+### Results:
+* The intercept (b₀ ≈ 1234.4) represents the expected number of rentals when the temperature is 0°C.
+* The slope (b₁ ≈ 159.6) shows that for each 1°C increase, bike rentals increase by around 160 bikes.
+* The R² = 0.38 indicates that temperature alone explains ~38% of the variability in rental demand — a moderate relationship.
+* The residual standard error (RSE) of ~1529 is quite high, suggesting large unexplained variance.
+* This shows temperature is a significant driver of demand but not the only one. Other variables like weather conditions, day of the week, or holidays likely influence bike usage as well
+
+### Visualising the Fit
+
+```r
+ggplot(train_data, aes(x = temp, y = cnt)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", color = "blue") +
+  labs(title = "Bike Demand vs Temperature", 
+       x = "Temperature (°C)",
+       y = "Count of Bike Rentals") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"))
+
+```
+
+<img width="658" height="447" alt="image" src="https://github.com/user-attachments/assets/de7942c4-a8c0-4db6-b0cf-9eca091683f9" />
+
+The scatterplot and regression line above illustrate a clear upward trend: bike rental demand tends to increase as temperature rises. However, the data exhibits considerable noise, indicating variability not solely explained by temperature. The fitted linear regression model reveals a positive correlation, suggesting that for every 1°C increase in temperature, rental counts rise by approximately 160 bikes. The model accounts for about 38.1% of the variation in demand (Multiple R-squared: 0.3808), demonstrating that while temperature plays a significant role, it is far from the only factor influencing rental behavior.
+
+The residual standard error of 1529 and the wide spread of residuals (ranging from -4568 to +3771) indicates significant prediction errors in the model. This shows that bike demand could be influenced by other factors, not only temperature, such as time of year, day of the week, weather conditions, and holidays. Adding these variables in the model, can improve the model’s predictive accuracy.
+
+It is observed that within the time frame considered, a 1°C increase in temperature corresponds to an average rise in bike rental demand of ~ 159.589 rentals. This positive relationship between temperature and bike demand is quantified using the slope coefficient (b₁) from the fitted linear regression model above, highlighting the direct influence of temperature fluctuations on rental activity.
+
+```r
+coef(model_temp)[1] #b0
+
+coef(model_temp)[2] #b1
+
+```
+
+The relationship between temperature and demand is illustrated in the graphic below, which compares the actual bike rental counts (solid blue line) with the predicted values generated by the linear model (dashed green line) over time. The chart spans the full date range of the dataset and reveals how well the model estimates rental trends based solely on temperature. While the predicted line broadly tracks the peaks and troughs of actual demand, noticeable discrepancies emphasise the influence of additional factors beyond temperature.
+
+<img width="829" height="585" alt="image" src="https://github.com/user-attachments/assets/9a7f8697-0342-4a1c-a7be-829c28f34f4a" />
+
+### Predicting Demand Over Time
+
+Another simple linear regression model was developed using the instant variable, which represents the sequential day index in the dataset. Since instant increases by one each day, it effectively captures the progression of time from 01-Jan-2018 to 31-Dec-2019. This model estimates bike rental demand over time as a linear function: cnt = b0 + b1 * instant
+
+The model output shows a statistically significant positive slope of approximately 5.74, indicating an average daily increase of about 5.74 rentals. Over a week, this translates to roughly 40 additional rentals. With an R^2 value of 0.39, the model explains around 39% of the variability in demand, confirming a meaningful upward trend but also suggesting that many influencing factors remain unaccounted for.
+
+Prediction results for January 1, 2019 demonstrate the model’s limitations: it overestimated demand by roughly 827 rentals. This emphasises the need to include more granular features—like weather conditions or seasonality—for improved forecasting accuracy.
+
+```r
+# Fit model using date proxy
+model_instant <- lm(cnt ~ instant, data = train_data)
+summary(model_instant)
+
+# Average weekly increase
+slope_b1 <- coef(model_instant)["instant"]
+weekly_increase <- slope_b1 * 7
+cat("Average weekly increase:", round(weekly_increase), "rentals\n")
+
+# Predict demand for 01/01/2019 with 90% prediction interval
+instant_target <- train_data$instant[train_data$dteday == as.Date("2019-01-01")]
+predict(model_instant,
+        newdata = data.frame(instant = instant_target),
+        interval = "prediction",
+        level = 0.90)
+
+```
+
