@@ -1,10 +1,10 @@
 # Introduction
 
-Applied data science is a powerful tool for identifying trends, evaluating patterns, and forecasting trends from historical data. When applied to forecasting models, it allows organisations to make data-decisions to optimise resources and adapt to changing conditions with evidence-based confidence.
+Supervised machine learning plays a pivotal role in forecasting and decision-making by leveraging historical data to train predictive models. This technique enables organisations to uncover relationships within past observations and project future outcomes with good accuracy. By establishing patterns and quantifying variable influence, supervised learning supports evidence-based decision-making, resource optimisation, and strategic planning in dynamic environments. Organisations with access to rich historical datasets are especially well-positioned to benefit from this approach. Their existing data becomes a strategic asset, offering insights that might otherwise go unnoticed.
 
 Linear regression is a fundamental predictive technique in statistical modelling. A **simple linear regression (SLR)** model relates a dependent variable to a single independent variable, while a **multiple linear regression (MLR)** model expands this relationship to incorporate two or more predictors, offering improved flexibility and accuracy by capturing the influence of multiple features.
 
-In this tutorial, we apply both **SLR** and **MLR** to forecast bike rental demand, using a publicly available dataset from Fanaee-T & Gama (2013). The dataset contains information about daily bike rentals, weather conditions, and temporal variables. We'll perform exploratory analysis, build and assess multiple regression models, visualise results, and interpret the findings. The source data can be downloaded here [bike_dataset](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/bike_dataset.csv).
+In this tutorial, we apply both **SLR** and **MLR** to forecast bike rental demand (dataset from Fanaee-T & Gama (2013)). The dataset contains information about daily bike rentals, weather conditions, and temporal variables. We'll perform exploratory analysis, build and assess multiple regression models, visualise results, and interpret the findings. The source data can be downloaded here [bike_dataset](https://github.com/ivinnyaraujo/dataengineer-datascience-python/blob/main/bike_dataset.csv).
 
 # Loading the Dataset and Creating Train-Test Split
 
