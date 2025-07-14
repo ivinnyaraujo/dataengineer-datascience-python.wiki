@@ -79,7 +79,7 @@ Another simple linear regression model was developed using the instant variable,
 
 The model output shows a statistically significant positive slope of approximately 5.74, indicating an average daily increase of about 5.74 rentals. Over a week, this translates to roughly 40 additional rentals. With an R² value of 0.39, the model explains around 39% of the variability in demand, confirming a meaningful upward trend but also suggesting that many influencing factors remain unaccounted for.
 
-Prediction results for January 1, 2019 demonstrate the model’s limitations: it overestimated demand by roughly 827 rentals. This emphasises the need to include more granular features—like weather conditions or seasonality—for improved forecasting accuracy.
+Prediction results for January 1, 2019 demonstrate the model’s limitations: it overestimated demand by roughly 827 rentals. This emphasises the need to include more granular features (such as weather conditions or seasonality) for improved forecasting accuracy.
 
 ```r
 # Fit model using date proxy
