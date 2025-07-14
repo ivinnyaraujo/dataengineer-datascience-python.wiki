@@ -1,6 +1,6 @@
 # Introduction
 
-Applied data science is a powerful tool for identifying trends, evaluating patterns, and forecasting trends from historical data. When applied to forecasting models, it allows organisations to make datadecisions to optimise resources and adapt to changing conditions with evidence-based confidence.
+Applied data science is a powerful tool for identifying trends, evaluating patterns, and forecasting trends from historical data. When applied to forecasting models, it allows organisations to make data-decisions to optimise resources and adapt to changing conditions with evidence-based confidence.
 
 Linear regression is a fundamental predictive technique in statistical modelling. A **simple linear regression (SLR)** model relates a dependent variable to a single independent variable, while a **multiple linear regression (MLR)** model expands this relationship to incorporate two or more predictors, offering improved flexibility and accuracy by capturing the influence of multiple features.
 
@@ -203,7 +203,7 @@ The model suggests a steady rise in demand continuing into 2020, with actuals sh
 
 # Conclusion
 
-We evaluated different regression models to predict bike rental demand. While simple models using a single variable (like temperature or time) revealed general patterns, they had limited predictive power. By implementing a multiple linear regression model, we incorporated a broader set of environmental, temporal, and operational factors, achieving significantly higher accuracy and insights into what drives rental demand.
+This analysis explored regression models to predict bike rental demand using historical data. While simple linear regression using single predictors (like temperature or time) captured basic trends, their explanatory power was limited. Multiple linear regression significantly improved predictive accuracy by incorporating diverse features such as weather conditions, seasonal cycles, and calendar effects — explaining nearly 80% of demand variation. Yet, even refined models showed overestimation on specific dates, suggesting room for further enhancement.
 
 # References
 
