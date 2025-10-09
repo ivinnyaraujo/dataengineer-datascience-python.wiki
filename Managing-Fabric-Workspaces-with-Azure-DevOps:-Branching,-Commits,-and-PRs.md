@@ -77,7 +77,7 @@ After the PR is merged into main:
 * After syncing, it is recommended to delete your feature branch from Azure DevOps to keep the repository tidy and reduce clutter.
 * Keep branch names clear and tied to work items for traceability (e.g., JIRA or Azure Boards tickets).
 * Always sync changes in Fabric before continuing work to prevent conflicts.
-* This guide focuses on committing changes back to the main workspace for version control and peer review. While deployments between workspaces can occur via Fabric Deployment Pipelines—typically when promoting changes between Bronze, Silver, and Gold. This, this guide emphasizes safely managing versions within a single workspace rather than cross-workspace deployment.
+* This guide focuses on committing changes back to the main workspace for version control and peer review. While deployments between workspaces can occur via Fabric Deployment Pipelines (typically when promoting changes between Bronze, Silver, and Gold workspaces). Thus, this guide emphasises how to safely manage versions within a single workspace rather than cross-workspace deployment.
 
 
 # Source
