@@ -12,22 +12,7 @@ For this demonstration, we’ll focus on the approach of creating a separate Fab
 * Branch out from the main workspace for isolated development
 * Commit and sync changes between Fabric and Azure DevOps
 * Create and review pull requests (PRs)
-* Sync merged changes back into Fabric for continuous integration
-
-## Branching and Workspace Structure
-A single Azure DevOps Git repository holds the Fabric items.
-
-* The dev branch is linked to three development workspaces: 
-
-  - `/dev/bronze`
-  - `/dev/silver`
-  - `/dev/gold`
-
-
-
-* Developers make and test changes in these development workspaces.
-* Once validated, changes are committed to feature branches, reviewed via pull requests, and merged into main.
-* Production deployment is handled via Fabric Deployment Pipelines, not direct Git merges to prod.
+* Sync merged changes back into Fabric workspace for continuous integration
 
 # Step-by-Step Setup and Workflow
 
@@ -88,8 +73,12 @@ After the PR is merged into main:
 
 <img width="940" height="491" alt="image" src="https://github.com/user-attachments/assets/250ca200-c4f1-44f8-93f2-6fd85211354d" />
 
-# Clean Up
-* After syncing, delete your feature branch from Azure DevOps to keep the repository tidy and reduce clutter.
+# Final Notes
+* After syncing, it is recommended to delete your feature branch from Azure DevOps to keep the repository tidy and reduce clutter.
+* Keep branch names clear and tied to work items for traceability (e.g., JIRA or Azure Boards tickets).
+* Always sync changes in Fabric before continuing work to prevent conflicts.
+* This guide focuses on committing changes back to the main workspace for version control and peer review. While deployments between workspaces can occur via Fabric Deployment Pipelines—typically when promoting changes between Bronze, Silver, and Gold. This, this guide emphasizes safely managing versions within a single workspace rather than cross-workspace deployment.
+
 
 # Source
 * https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches?tabs=azure-devops
