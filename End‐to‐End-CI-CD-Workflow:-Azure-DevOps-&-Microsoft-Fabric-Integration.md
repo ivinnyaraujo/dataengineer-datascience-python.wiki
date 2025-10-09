@@ -1,0 +1,87 @@
+# Introduction
+
+Implementing CI/CD (Continuous Integration and Continuous Deployment) for Microsoft Fabric ensures consistent and controlled development across multiple environments. By integrating Azure DevOps Git repositories with Fabric workspaces, teams can version-control all Fabric artifacts and collaborate through pull requests.
+
+## This guide demonstrates how to:
+
+* Connect Microsoft Fabric workspaces to an Azure DevOps Git repository
+* Branch out from the main workspace for isolated development
+* Commit and sync changes between Fabric and Azure DevOps
+* Create and review pull requests (PRs)
+* Sync merged changes back into Fabric for continuous integration
+
+The workflow supports a Medallion architecture with three development workspaces — Bronze, Silver, and Gold — each mapped to its own folder in the dev branch.
+
+## Branching and Workspace Structure
+A single Azure DevOps Git repository holds the Fabric items.
+
+* The dev branch is linked to three development workspaces: 
+
+  - `/dev/bronze`
+  - `/dev/silver`
+  - `/dev/gold`
+
+
+
+* Developers make and test changes in these development workspaces.
+* Once validated, changes are committed to feature branches, reviewed via pull requests, and merged into main.
+* Production deployment is handled via Fabric Deployment Pipelines, not direct Git merges to prod.
+
+# Step-by-Step Setup and Workflow
+
+## Connect Fabric Workspace to Azure DevOps
+* In your Fabric workspace, go to Workspace settings → Git integration.
+* Select Connect to Azure DevOps repository.
+* Choose the repository and branch (typically main for the primary workspace).
+* Confirm the connection — Fabric will now sync artifacts with the Git repo.
+
+<img width="940" height="943" alt="image" src="https://github.com/user-attachments/assets/b6d3dc8e-d371-4d8d-9af7-4247c1f0c60c" />
+
+## Branch Out from the Main Workspace
+* From the main Fabric workspace, select "Source Control" > Branch out from main.
+* Choose an existing branch or create a new feature branch in Azure DevOps.
+* Use a consistent naming convention, for example, a JIRA ticket ID like feature/JIRA-1234-update-report.
+* Optionally, create or use a dedicated Fabric workspace for that branch (recommended for isolated development).
+
+<img width="618" height="321" alt="image" src="https://github.com/user-attachments/assets/69fae717-b096-4ec8-86df-c0eb4039f623" />
+
+<img width="437" height="543" alt="image" src="https://github.com/user-attachments/assets/9bbf18ab-c1d4-4a22-a8a6-df139f725a1b" />
+
+## Make and Sync Changes
+* Create or modify Fabric items within your branched workspace.
+* Uncommitted items will appear under Source Control → Uncommitted.
+* Review the changes and commit them to your branch in Azure DevOps directly from Fabric.
+
+<img width="940" height="214" alt="image" src="https://github.com/user-attachments/assets/380331ce-2cc6-45ed-a017-9c9e408fb51e" />
+
+<img width="416" height="845" alt="image" src="https://github.com/user-attachments/assets/d1f56744-aa95-420c-844e-7f1737374f6a" />
+
+* In Azure DevOps, verify that the commit appears in your feature branch.
+<img width="940" height="279" alt="image" src="https://github.com/user-attachments/assets/4a554aa7-8842-4882-ac63-178a91611f65" />
+
+## Create a Pull Request (PR)
+* In Azure DevOps, create a Pull Request from your feature branch to main.
+* Add reviewers to ensure peer validation.
+* Reviewers can comment, request changes, or approve the PR.
+
+<img width="940" height="1025" alt="image" src="https://github.com/user-attachments/assets/1ae08578-0905-42bf-b258-daf3872b5e00" />
+
+<img width="940" height="406" alt="image" src="https://github.com/user-attachments/assets/78fca0e0-cae0-4ee3-b397-b83d4da968e6" />
+
+* Once approved, merge the PR into the main branch.
+
+<img width="499" height="998" alt="image" src="https://github.com/user-attachments/assets/f1d984a7-552b-4eae-a91c-c72784500f6b" />
+
+## Sync Merged Changes Back to Fabric
+
+After the PR is merged into main:
+Open the main workspace in Fabric.
+A banner will appear:
+
+“You have pending updates from Git. We recommend you update the incoming changes and then continue working.”
+
+Go to Source Control → Update All.
+
+This will sync the latest merged changes from Azure DevOps into Fabric, ensuring all artifacts are up to date.
+
+
