@@ -67,7 +67,7 @@ After the PR is merged into main:
 
 <img width="940" height="244" alt="image" src="https://github.com/user-attachments/assets/6f08c160-0998-4d39-9d83-517ef86605fe" />
 
-* Go to Source Control → Update All. This will sync the latest merged changes from Azure DevOps into the main branch/workspace Fabric, ensuring all artifacts are up to date.
+* Go to Source Control → Update All. This will sync the latest merged changes from Azure DevOps into the main branch/workspace, ensuring all artifacts are up to date.
 
 <img width="480" height="904" alt="image" src="https://github.com/user-attachments/assets/ce8a7825-b818-4aa0-a58b-c834af26fba6" />
 
