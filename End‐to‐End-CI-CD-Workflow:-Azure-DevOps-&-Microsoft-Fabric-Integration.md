@@ -1,6 +1,10 @@
 # Introduction
 
-Implementing CI/CD (Continuous Integration and Continuous Deployment) for Microsoft Fabric ensures consistent and controlled development across multiple environments. By integrating Azure DevOps Git repositories with Fabric workspaces, teams can version-control all Fabric artifacts and collaborate through pull requests.
+Implementing Continuous Integration and Continuous Deployment (CI/CD) in Microsoft Fabric ensures consistent, secure, and controlled development across multiple environments. By integrating Azure DevOps Git repositories with Fabric workspaces, teams can version-control all Fabric artifacts and collaborate effectively through pull requests (PRs).
+
+A Fabric workspace is a shared environment that provides live access to datasets, reports, notebooks, and other items. Because changes made directly in a shared workspace are immediately visible to all users, they can inadvertently overwrite others’ work. To avoid conflicts and maintain code integrity, Git best practices recommend developing in isolation rather than directly in a shared workspace.
+
+For this demonstration, we’ll focus on the approach of creating a separate Fabric workspace for development. This method allows us to showcase the full CI/CD process end-to-end within a single workspace setup.
 
 ## This guide demonstrates how to:
 
@@ -9,8 +13,6 @@ Implementing CI/CD (Continuous Integration and Continuous Deployment) for Micros
 * Commit and sync changes between Fabric and Azure DevOps
 * Create and review pull requests (PRs)
 * Sync merged changes back into Fabric for continuous integration
-
-The workflow supports a Medallion architecture with three development workspaces — Bronze, Silver, and Gold — each mapped to its own folder in the dev branch.
 
 ## Branching and Workspace Structure
 A single Azure DevOps Git repository holds the Fabric items.
@@ -75,13 +77,21 @@ A single Azure DevOps Git repository holds the Fabric items.
 ## Sync Merged Changes Back to Fabric
 
 After the PR is merged into main:
-Open the main workspace in Fabric.
-A banner will appear:
+* Open the main workspace in Fabric.
+* A banner will appear: `You have pending updates from Git. We recommend you update the incoming changes and then continue working.`
 
-“You have pending updates from Git. We recommend you update the incoming changes and then continue working.”
+<img width="940" height="244" alt="image" src="https://github.com/user-attachments/assets/6f08c160-0998-4d39-9d83-517ef86605fe" />
 
-Go to Source Control → Update All.
+* Go to Source Control → Update All. This will sync the latest merged changes from Azure DevOps into the main branch/workspace Fabric, ensuring all artifacts are up to date.
 
-This will sync the latest merged changes from Azure DevOps into Fabric, ensuring all artifacts are up to date.
+<img width="480" height="904" alt="image" src="https://github.com/user-attachments/assets/ce8a7825-b818-4aa0-a58b-c834af26fba6" />
+
+<img width="940" height="491" alt="image" src="https://github.com/user-attachments/assets/250ca200-c4f1-44f8-93f2-6fd85211354d" />
+
+# Clean Up
+* After syncing, delete your feature branch from Azure DevOps to keep the repository tidy and reduce clutter.
+
+# Source
+* https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches?tabs=azure-devops
 
 
