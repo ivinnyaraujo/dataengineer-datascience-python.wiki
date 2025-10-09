@@ -6,7 +6,8 @@ A Fabric workspace is a shared environment that provides live access to datasets
 
 For this demonstration, we’ll focus on the approach of creating a separate Fabric workspace for development. This method allows us to showcase the full CI/CD process end-to-end within a workspace.
 
-<img width="1306" height="629" alt="image" src="https://github.com/user-attachments/assets/ca571f34-ebcb-49b2-aa1e-5ae4b1a3d9f1" />
+<img width="865" height="422" alt="image" src="https://github.com/user-attachments/assets/10a99fcd-2d0e-48b6-89df-f1abf51e0398" />
+
 Source: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches?tabs=azure-devops
 
 
