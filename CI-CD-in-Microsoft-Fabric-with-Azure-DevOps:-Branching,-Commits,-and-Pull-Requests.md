@@ -33,11 +33,11 @@ Source: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-bra
 * From the main Fabric workspace, select "Source Control" > Branch out to workspace.
 * Choose an existing branch or create a new feature branch in Azure DevOps.
 * Use a consistent naming convention, for example, a JIRA ticket ID like feature/JIRA-1234-update-report.
-* The workspace syncs with your feature branch, and becomes an isolated environment (separated workspace) to work in.
+* The workspace syncs with your feature branch and becomes an isolated environment (separated workspace) to work in.
 
 <img width="618" height="321" alt="image" src="https://github.com/user-attachments/assets/69fae717-b096-4ec8-86df-c0eb4039f623" />
 
-<img width="437" height="543" alt="image" src="https://github.com/user-attachments/assets/9bbf18ab-c1d4-4a22-a8a6-df139f725a1b" />
+<img width="566" height="770" alt="image" src="https://github.com/user-attachments/assets/7ff3413d-808d-431e-b51e-4e210a396a90" />
 
 ## Make and Sync Changes
 * Create or modify Fabric items within your branched workspace.
