@@ -24,7 +24,7 @@ Source: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-bra
 * In your Fabric workspace, go to Workspace settings → Git integration.
 * Select Connect to Azure DevOps repository.
 * Choose the repository and branch (typically main for the primary workspace).
-* Confirm the connection — Fabric will now sync artifacts with the Git repo.
+* Confirm the connection: Fabric will now sync artifacts with the Git repo.
 
 <img width="940" height="943" alt="image" src="https://github.com/user-attachments/assets/b6d3dc8e-d371-4d8d-9af7-4247c1f0c60c" />
 
@@ -32,7 +32,7 @@ Source: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-bra
 * From the main Fabric workspace, select "Source Control" > Branch out from main.
 * Choose an existing branch or create a new feature branch in Azure DevOps.
 * Use a consistent naming convention, for example, a JIRA ticket ID like feature/JIRA-1234-update-report.
-* Optionally, create or use a dedicated Fabric workspace for that branch (recommended for isolated development).
+* The workspace syncs with your feature branch, and becomes an isolated environment (separated workspace) to work in.
 
 <img width="618" height="321" alt="image" src="https://github.com/user-attachments/assets/69fae717-b096-4ec8-86df-c0eb4039f623" />
 
