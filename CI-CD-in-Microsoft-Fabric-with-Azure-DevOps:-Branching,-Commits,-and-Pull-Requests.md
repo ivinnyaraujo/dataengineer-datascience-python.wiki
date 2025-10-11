@@ -92,12 +92,13 @@ _Click the image to watch the video on YouTube._
 
 ## See Video Demo
 
-<a href="https://www.youtube.com/watch?v=D2pwL5toagY" target="_blank">
+<a href="https://www.youtube.com/watch?v=D2pwL5toagY" target="_blank" rel="noopener noreferrer">
   <img src="https://img.youtube.com/vi/D2pwL5toagY/0.jpg" alt="Watch the video" width="560" />
 </a>
 
 <br>
 <em>Click the image to watch the video on YouTube (opens in a new tab).</em>
+
 
 
 # Source
