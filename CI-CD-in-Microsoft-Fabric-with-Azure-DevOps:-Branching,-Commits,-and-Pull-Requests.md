@@ -84,8 +84,7 @@ After the PR is merged into main:
 * Always sync changes in Fabric before continuing work to prevent conflicts.
 * This guide focuses on committing changes back to the main workspace for version control and peer review. Deployments between workspaces can occur via Fabric Deployment Pipelines (typically when promoting changes between Bronze, Silver, and Gold workspaces).
 
-## See Video Demo
-
+# See Video Demo
 
 [![Watch the video](https://img.youtube.com/vi/D2pwL5toagY/0.jpg)](https://www.youtube.com/watch?v=D2pwL5toagY)
 
