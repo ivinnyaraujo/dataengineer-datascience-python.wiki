@@ -88,15 +88,7 @@ After the PR is merged into main:
 
 [![Watch the video](https://img.youtube.com/vi/D2pwL5toagY/0.jpg)](https://www.youtube.com/watch?v=D2pwL5toagY)
 
-_Click the image to watch the video on YouTube._  
-
-## See Video Demo
-
-[![Watch the video](https://img.youtube.com/vi/D2pwL5toagY/0.jpg)](https://www.youtube.com/watch?v=D2pwL5toagY)
-
-<br>
-<em>Right-click the image and choose “Open link in new tab” to watch the video on YouTube.</em>
-
+_Click in the image to watch the video on YouTube._  
 
 # Source
 * https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches?tabs=azure-devops
