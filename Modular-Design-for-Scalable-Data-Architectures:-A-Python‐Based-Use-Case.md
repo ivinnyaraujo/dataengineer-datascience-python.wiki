@@ -1,5 +1,7 @@
 Modular design is a foundational principle in software development. It promotes maintainability, reusability, and clarity by organising code into logical, self-contained components. As systems grow in complexity, whether in backend services, data engineering pipelines, or machine learning workflow, modularity becomes essential for scalability across teams, environments, and use cases.
 
+Identifying common computational steps and encapsulating them in helper functions is essential for designing scalable and maintainable enterprise data architectures. This approach not only improves readability but also supports testing, debugging, and future extension.
+
 When designing data applications and analytical pipelines, these principles become especially important. Modular design supports clean separation of logic, making it easier to test, refactor, and reuse components across ingestion, transformation, and modeling stages. In medallion architectures, modular functions can be reused across bronze, silver, and gold layers. In machine learning workflows, modularity supports feature engineering, model training, and evaluation pipelines. In notebooks, modular design helps isolate logic for reuse and clarity.
 
 While Python and a `.py` file is used here for illustration, the concepts apply broadly across languages and platforms.
