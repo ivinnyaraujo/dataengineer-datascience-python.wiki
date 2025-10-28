@@ -1,12 +1,8 @@
-When designing data applications and analytical pipelines, maintainability and reusability are key. As projects grow in complexity, modular design becomes essential—not just for clarity, but for scalability across teams, environments, and use cases.
+Modular design is a foundational principle in software development. It promotes maintainability, reusability, and clarity by organising code into logical, self-contained components. As systems grow in complexity, whether in backend services, data engineering pipelines, or machine learning workflow, modularity becomes essential for scalability across teams, environments, and use cases.
 
-This article outlines a simple but powerful modular pattern using two Python files: one for core calculations, and one for execution and user interaction. While the example is basic, the principles apply to larger systems—especially in contexts like medallion architecture, machine learning pipelines, and Microsoft Fabric notebooks.
+When designing data applications and analytical pipelines, these principles become especially important. Modular design supports clean separation of logic, making it easier to test, refactor, and reuse components across ingestion, transformation, and modeling stages. In medallion architectures, modular functions can be reused across bronze, silver, and gold layers. In machine learning workflows, modularity supports feature engineering, model training, and evaluation pipelines. In notebooks, modular design helps isolate logic for reuse and clarity.
 
-## Why Modular Design Matters
-
-Modularising code means separating logic into reusable components. This improves clarity, supports testing, and allows for flexible reuse across different stages of a data pipeline.
-
-In medallion architectures, modular functions can be reused across bronze, silver, and gold layers. In machine learning workflows, modularity supports feature engineering, model training, and evaluation pipelines. In notebooks, modular design helps isolate logic for reuse and clarity.
+While Python and a `.py` file is used here for illustration, the concepts apply broadly across languages and platforms.
 
 ## Example: Walking Speed Calculator
 
@@ -81,7 +77,7 @@ def main():
 
     label = "Your average speed is: "
     print(f"{label}{mps:.4f} m/s")
-    print(f"{' ' * len(label)}Which is: {kph:.4f} km/h")
+    print(f"{'Which is: {kph:.4f} km/h")
 
 if __name__ == "__main__":
     main()
@@ -95,6 +91,8 @@ The line below tells Python to load specific functions from the a_calculations.p
 ```python
 from a_calculations import feet_to_meters, speed_mps, speed_kph
 ```
+
+<img width="718" height="509" alt="image" src="https://github.com/user-attachments/assets/856a1482-4e89-444b-96fd-f2c899f27548" />
 
 ## Applying Modular Design in Notebooks and Cloud Data Workflows
 
