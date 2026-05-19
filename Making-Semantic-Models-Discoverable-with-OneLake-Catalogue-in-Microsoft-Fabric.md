@@ -21,7 +21,7 @@ This ensures that business users can confidently build insights while the integr
 
 ## Building Trust Through Endorsement
 
-Accessibility alone is not enough—users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
+Accessibility alone is not enough, as users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
 
 * Promoted: Indicates useful and widely adopted assets
 * Certified: Highlights trusted, governed, and validated data
