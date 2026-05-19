@@ -119,5 +119,9 @@ The outcome is a data ecosystem where:
 * Data teams can maintain control and trust
 * And organisations can unlock the full value of their data assets
 
-
+## Source:
+* https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery
+* https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
+* https://learn.microsoft.com/en-gb/fabric/governance/onelake-catalog-overview?toc=%2Fpower-bi%2Fconnect-data%2Ftoc.json&bc=%2Fpower-bi%2Fconnect-data%2Fbreadcrumb%2Ftoc.json
+* https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
 
