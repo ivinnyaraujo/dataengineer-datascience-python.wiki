@@ -19,8 +19,6 @@ When granting access to a semantic model, permissions can be carefully configure
 
 This ensures that business users can confidently build insights while the integrity of the underlying data remains protected.
 
-
-
 ## Building Trust Through Endorsement
 
 Accessibility alone is not enough—users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
