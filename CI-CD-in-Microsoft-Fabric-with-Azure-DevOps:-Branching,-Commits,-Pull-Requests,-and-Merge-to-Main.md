@@ -64,7 +64,7 @@ Source: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-bra
 
 <img width="499" height="998" alt="image" src="https://github.com/user-attachments/assets/f1d984a7-552b-4eae-a91c-c72784500f6b" />
 
-## Sync Merged Changes Back to Fabric
+## Sync Merged Changes Back to Main Workspace
 
 After the PR is merged into main:
 * Open the main workspace in Fabric.
