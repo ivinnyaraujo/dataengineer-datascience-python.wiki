@@ -1,146 +1,167 @@
+# Introduction
+
 In modern data-driven organisations, one of the biggest challenges is balancing accessibility of data with strong governance controls. Business users want to easily find and use trusted data, while data teams must ensure consistency, quality, and security.
 
 Microsoft Fabric addresses this challenge with a powerful combination of semantic model (SM) sharing, OneLake Catalogue discoverability, and governance features, enabling organisations to scale self-service analytics with good governance practices.
 
-## Decoupling Access from Control
-A common misconception is that users need access to an entire workspace to consume data. In Fabric, this is not the case. Semantic models can be shared independently of the workspace, allowing:
+# The Data Accessibility vs. Governance Dilemma
 
+**The Challenge:**
+* Users struggle to find data they need
+* Data teams lose control when access is too open
+* Shadow datasets multiply due to lack of visibility
+* Governance becomes difficult to enforce at scale
+
+* **The Solution**: Fabric's integrated approach that separates access from control while enabling organization-wide discovery.
+
+# Decoupling Access from Control
+
+A common misconception is that users need access to an entire workspace to consume data. In Fabric, this is not the case. Semantic models can be shared independently of the workspace, allowing:
 * Users to connect via Power BI or Excel
 * Access to trusted data without workspace visibility
 * Centralised control over who can modify models
 
-This aligns strongly with the principle of least privilege, where users only receive the access necessary to perform their role.
-When granting access to a semantic model, permissions can be carefully configured. For example:
-
+This aligns strongly with the principle of least privilege, where users only receive the access necessary to perform their role. When granting access to a semantic model, permissions can be carefully configured. For example:
 * Allow users to build content using the model
 * Restrict their ability to edit or reshare
 * Prevent unintended changes to governed data assets
 
 This ensures that business users can confidently build insights while the integrity of the underlying data remains protected.
 
-<img width="545" height="656" alt="image" src="https://github.com/user-attachments/assets/2b26dfd3-71c0-4a79-ac35-1fdc0ad7d82b" />
+## Practical Example: Sales Analytics Model
+> Scenario: Finance team needs access to a Sales Semantic Model
+> - Permissions granted: Read + Build (can create reports)
+> - Permissions restricted: Edit, Reshare, Modify model structure
+> - Result: Users get insights without risking data integrity
 
-<img width="1086" height="661" alt="image" src="https://github.com/user-attachments/assets/dd2d9f18-f780-445c-b171-9d9cc8c6228e" />
+<img width="545" height="656" alt="image" src="https://github.com/user-attachments/assets/04baa510-cc5c-483d-9d0b-9c15efab2a9f" />
 
-
-## Building Trust Through Endorsement
-
+# Building Trust Through Endorsement
 Accessibility alone is not enough, as users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
 
 * Promoted: Indicates useful and widely adopted assets
 * Certified: Highlights trusted, governed, and validated data
 
-These endorsements surface directly in user tools, guiding users toward high-quality data and reducing reliance on unofficial or duplicated datasets.
-The result is a shift from fragmented reporting to a single source of truth, where trusted semantic models become the foundation for analytics across the organisation.
+These endorsements surface directly in user tools (Power BI, Excel), guiding users toward high-quality data and reducing reliance on unofficial or duplicated datasets. The result is a shift from fragmented reporting to a single source of truth, where trusted semantic models become the foundation for analytics across the organisation.
 
-<img width="1152" height="462" alt="image" src="https://github.com/user-attachments/assets/d242c7f6-bba7-48a3-93b6-a604ac65b6f5" />
+<img width="1152" height="462" alt="image" src="https://github.com/user-attachments/assets/e5a3ecf4-d488-4d5a-a986-b35e721220a0" />
 
 
-## Solving the Discoverability Challenge
+## How to Certify a Model
+
+1. Navigate to the semantic model in Fabric
+1. Click the three-dot menu → Endorsement
+1. Select Certified and add a certification message
+1. Endorsed models appear with a badge in search results and catalogs
+
+# Solving the Discoverability Challenge
 One of the most common pain points in large organisations is simple:
-
-> “How do users know what data exists if they don’t already have access to it?”
+> "How do users know what data exists if they don't already have access to it?"
 
 Fabric addresses this through discoverability, powered by the OneLake Catalogue.
 
-### What is Discoverability in Microsoft Fabric?
+## What is Discoverability in Microsoft Fabric?
 Discoverability allows data teams to make certain assets visible across the organisation without granting access to them. When enabled:
-
 * Users can search and browse available semantic models
 * Items appear even if users do not have permission to access them
 * A clear message indicates restricted access, with an option to request it
+This shifts the experience from "hidden data silos" to a transparent, searchable data ecosystem, particularly important in large organisations.
 
-This shifts the experience from “hidden data silos” to a transparent, searchable data ecosystem, particularly important in large organisations.
+<img width="1211" height="181" alt="image" src="https://github.com/user-attachments/assets/fc696419-69ce-475a-b256-75466b6bd1b2" />
 
-<img width="1210" height="188" alt="image" src="https://github.com/user-attachments/assets/c3933fe7-a221-454f-aec0-9ee6b26a69c2" />
-
-
-## OneLake Catalogue in Action
+# OneLake Catalogue in Action
 The OneLake Catalogue acts as a centralised metadata layer across Fabric:
-
 * A single location to explore available data assets
 * Visibility into semantic models, reports, and other artefacts
 * Seamless integration with governance controls
 
-For example:
-* A user may only have access to one semantic model
-* Through the catalogue, they can discover additional models
-* Even without access, they can see descriptions, ownership, and request permissions
+<img width="1920" height="1005" alt="image" src="https://github.com/user-attachments/assets/2620ce37-d3ed-4fd7-89e0-145df44eca9e" />
 
-This enables data democratisation without compromising data governance best practices.
+<img width="730" height="741" alt="image" src="https://github.com/user-attachments/assets/b35b313c-24c8-4285-8713-0bc29bfb9927" />
 
-<img width="1920" height="1005" alt="image" src="https://github.com/user-attachments/assets/fb6b0bf8-b212-4df0-a3e3-3abdac6d4636" />
 
+Example Workflow:
+1. User searches for "Customer Sales" in OneLake Catalog
+2. Multiple models appear, some marked "Certified"
+3. User can see:
+   - Model owner & contact
+   - Description and business purpose
+   - Endorsement status
+   - Row-level security applied (yes/no)
+4. If user lacks access, they can request permission
+5. Data owner receives notification and approves/denies
 
 ## Controlled Visibility with Governance
-Discoverability is not an “open everything” approach—it is tightly governed. Fabric provides controls at multiple levels:
-1. Item-Level Control
-Data owners decide:
+Discoverability is not an "open everything" approach—it is tightly governed. Fabric provides controls at multiple levels:
+
+### Item-Level Control
+Data owners and stewards decide:
 * Which semantic models are discoverable
 * Which remain restricted or hidden
+* Sensitive domains (e.g., workforce or confidential datasets) can remain undiscoverable, while broader datasets can be found in the catalogue
 
-Sensitive domains (e.g., workforce or confidential datasets) can remain undiscoverable, while broader datasets can be found in the catalogue.
+### How to Enable Discoverability on a Semantic Model:
+* Go to your semantic model settings
+* Under Endorsement & Discovery → select Make discoverable
+* Add a business description explaining the model's purpose
+* Specify the intended audience/use case
+* Save and publish
 
-2. Tenant-Level Control
-Administrators can define:
+## Tenant-Level Control
+
+**Administrators can define:**
 * Who is allowed to mark items as discoverable
 * Who can view discoverable items
+* Domains that should remain hidden by default
+
+**Admin Configuration (in Fabric Admin Portal):**
+* Tenant settings → Information Protection
+* Define who can endorse/certify models
+* Set discoverability policies by department or domain
+* This ensures consistency in how discoverability is applied across the organisation.
 
 This ensures consistency in how discoverability is applied across the organisation.
 
-<img width="730" height="741" alt="image" src="https://github.com/user-attachments/assets/b629f2cd-cc4e-4755-9f62-d51f54318481" />
-
-
 ## Understanding Impact with Lineage
-As adoption grows, understanding dependencies becomes critical. Fabric’s lineage view provides:
-
+As adoption grows, understanding dependencies becomes critical. Fabric's lineage view provides:
 * Visibility of how semantic models are used
 * Connections between datasets, reports, and downstream assets
 * Insight into which teams or workspaces depend on a model
 
 This allows data teams to:
-* Assess impact before changes
-* Identify widely used assets
+* Assess impact before changes or updates
+* Identify widely used assets requiring extra governance
 * Strengthen governance through transparency
+* Plan deprecation strategies for unused models
 
-<img width="1852" height="819" alt="image" src="https://github.com/user-attachments/assets/0641cc93-05e9-41c3-ac95-c724c35bc14a" />
+> Scenario: You need to update a critical semantic model
+> - Lineage shows 47 downstream reports depend on it
+> - You identify 3 teams affected
+> - You can plan updates carefully and notify stakeholders
+> - Result: No broken dashboards or frustrated users
+
+<img width="999" height="652" alt="image" src="https://github.com/user-attachments/assets/caf4d969-c650-46ac-8bfd-ec5ba431e7bf" />
 
 
-## Enabling Scalable Self-Service Analytics
+# Summary
 By combining these capabilities, Fabric enables a modern data operating model:
+**Centralised Governance**
+* Controlled semantic models with restricted editing
+* Endorsement and certification workflows
+* Managed visibility through discoverability settings
 
-### Centralised Governance
-* Controlled semantic models
-* Endorsement and certification
-* Managed visibility
-
-### Decentralised Consumption
+**Decentralised Consumption**
 * Users build reports independently
-* Access via Power BI or Excel
-* No need for workspace-level permissions
+* Access via Power BI or Excel (no workspace access needed)
+* Self-service analytics at scale
 
-### Transparent Discovery of datasets across the organisation
-* OneLake Catalog surfaces available assets
+**Transparent Discovery**
+* OneLake Catalog surfaces available assets organization-wide
 * Users can request access to the right data
 * Reduced duplication and shadow datasets
 
-## Key Takeaways
-* Semantic models can be shared independently of workspaces, ensuring controlled access without granting modification rights
-* Endorsement features guide users toward trusted data, improving quality and consistency
-* OneLake Catalog introduces organisation-wide discoverability, making data easier to find without exposing sensitive assets
-* Governance remains in place at every level, from permissions to tenant settings
-* Lineage capabilities provide visibility into dependencies, supporting better change management
-
-## Final Thoughts
-Microsoft Fabric redefines how organisations balance data accessibility and governance. By separating access from control and enabling discoverability through the OneLake Catalog, it becomes possible to scale self-service analytics responsibly.
-The outcome is a data ecosystem where:
-* Users can find what they need
-* Data teams can maintain control and trust
-* And organisations can unlock the full value of their data assets
-
-## Source:
+# Source:
 * https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery
 * https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
 * https://learn.microsoft.com/en-gb/fabric/governance/onelake-catalog-overview?toc=%2Fpower-bi%2Fconnect-data%2Ftoc.json&bc=%2Fpower-bi%2Fconnect-data%2Fbreadcrumb%2Ftoc.json
 * https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
-
