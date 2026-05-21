@@ -28,13 +28,19 @@ This aligns strongly with the principle of least privilege, where users only rec
 
 This ensures that business users can confidently build insights while the integrity of the underlying data remains protected.
 
-## Practical Example: Sales Analytics Model
+***
+> Practical Example: Sales Analytics Model
 > Scenario: Finance team needs access to a Sales Semantic Model
 > - Permissions granted: Read + Build (can create reports)
 > - Permissions restricted: Edit, Reshare, Modify model structure
 > - Result: Users get insights without risking data integrity
 
+***
+
+
 <img width="545" height="656" alt="image" src="https://github.com/user-attachments/assets/04baa510-cc5c-483d-9d0b-9c15efab2a9f" />
+
+> This dialog box displays the access‑granting options for a semantic model. It shows the selected user (“Test Account – Ivy”) and provides three permission settings: the ability to modify the model, to share it, and to build content using its data.
 
 # Building Trust Through Endorsement
 Accessibility alone is not enough, as users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
@@ -69,30 +75,33 @@ This shifts the experience from "hidden data silos" to a transparent, searchable
 
 <img width="1211" height="181" alt="image" src="https://github.com/user-attachments/assets/fc696419-69ce-475a-b256-75466b6bd1b2" />
 
+<img width="730" height="741" alt="image" src="https://github.com/user-attachments/assets/1b6ac919-0d3e-49d8-885c-5d17a9e58c99" />
+
 # OneLake Catalogue in Action
 The OneLake Catalogue acts as a centralised metadata layer across Fabric:
 * A single location to explore available data assets
 * Visibility into semantic models, reports, and other artefacts
 * Seamless integration with governance controls
 
-<img width="1920" height="1005" alt="image" src="https://github.com/user-attachments/assets/2620ce37-d3ed-4fd7-89e0-145df44eca9e" />
-
-<img width="730" height="741" alt="image" src="https://github.com/user-attachments/assets/b35b313c-24c8-4285-8713-0bc29bfb9927" />
+<img width="962" height="363" alt="image" src="https://github.com/user-attachments/assets/5ce3ae39-1237-4d1b-9f77-34d776c754d4" />
 
 
-Example Workflow:
-1. User searches for "Customer Sales" in OneLake Catalog
-2. Multiple models appear, some marked "Certified"
-3. User can see:
-   - Model owner & contact
-   - Description and business purpose
-   - Endorsement status
-   - Row-level security applied (yes/no)
-4. If user lacks access, they can request permission
-5. Data owner receives notification and approves/denies
+***
+> Example:
+> 1. User searches for "Customer Sales" in OneLake Catalog
+> 2. Multiple models appear, some marked "Certified"
+> 3. User can see:
+>    - Model owner & contact
+>    - Description and business purpose
+>    - Endorsement status
+>    - Row-level security applied (yes/no)
+> 4. If user lacks access, they can request permission
+> 5. Data owner receives notification and approves/denies
+***
+
 
 ## Controlled Visibility with Governance
-Discoverability is not an "open everything" approach—it is tightly governed. Fabric provides controls at multiple levels:
+Discoverability is not an "open everything" approach, it is tightly governed. Fabric provides controls at multiple levels:
 
 ### Item-Level Control
 Data owners and stewards decide:
@@ -101,7 +110,7 @@ Data owners and stewards decide:
 * Sensitive domains (e.g., workforce or confidential datasets) can remain undiscoverable, while broader datasets can be found in the catalogue
 
 ### How to Enable Discoverability on a Semantic Model:
-* Go to your semantic model settings
+* Go to the semantic model settings
 * Under Endorsement & Discovery → select Make discoverable
 * Add a business description explaining the model's purpose
 * Specify the intended audience/use case
