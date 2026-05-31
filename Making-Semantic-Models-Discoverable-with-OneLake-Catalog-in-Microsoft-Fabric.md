@@ -48,8 +48,7 @@ Accessibility alone is not enough, as users also need to know which data to trus
 
 These endorsements surface directly in user tools (Power BI, Excel), guiding users toward high-quality data and reducing reliance on unofficial or duplicated datasets. The result is a shift from fragmented reporting to a single source of truth, where trusted semantic models become the foundation for analytics across the organisation.
 
-<img width="1152" height="462" alt="image" src="https://github.com/user-attachments/assets/e5a3ecf4-d488-4d5a-a986-b35e721220a0" />
-
+<img width="956" height="434" alt="image" src="https://github.com/user-attachments/assets/7709d0c3-9bf4-455f-836d-292b4ba57a09" />
 
 ## How to Certify a Model
 
