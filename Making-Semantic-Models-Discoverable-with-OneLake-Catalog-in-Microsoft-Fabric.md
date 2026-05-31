@@ -2,7 +2,7 @@
 
 In modern data-driven organisations, one of the biggest challenges is balancing accessibility of data with strong governance controls. Business users want to easily find and use trusted data, while data teams must ensure consistency, quality, and security.
 
-Microsoft Fabric addresses this challenge with a powerful combination of semantic model (SM) sharing, OneLake Catalogue discoverability, and governance features, enabling organisations to scale self-service analytics with good governance practices.
+Microsoft Fabric addresses this challenge with a powerful combination of semantic model (SM) sharing, OneLake Catalog discoverability, and governance features, enabling organisations to scale self-service analytics with good governance practices.
 
 # The Data Accessibility vs. Governance Dilemma
 
@@ -64,7 +64,7 @@ These endorsements surface directly in user tools (Power BI, Excel), guiding use
 One of the most common pain points in large organisations is simple:
 > "How do users know what data exists if they don't already have access to it?"
 
-Fabric addresses this through discoverability, powered by the OneLake Catalogue.
+Fabric addresses this through discoverability, powered by the OneLake Catalog.
 
 ## What is Discoverability in Microsoft Fabric?
 Discoverability allows data teams to make certain assets visible across the organisation without granting access to them. When enabled:
@@ -77,8 +77,8 @@ This shifts the experience from "hidden data silos" to a transparent, searchable
 
 <img width="730" height="741" alt="image" src="https://github.com/user-attachments/assets/1b6ac919-0d3e-49d8-885c-5d17a9e58c99" />
 
-# OneLake Catalogue in Action
-The OneLake Catalogue acts as a centralised metadata layer across Fabric:
+# OneLake Catalog in Action
+The OneLake Catalog acts as a centralised metadata layer across Fabric:
 * A single location to explore available data assets
 * Visibility into semantic models, reports, and other artefacts
 * Seamless integration with governance controls
@@ -107,7 +107,7 @@ Discoverability is not an "open everything" approach, it is tightly governed. Fa
 Data owners and stewards decide:
 * Which semantic models are discoverable
 * Which remain restricted or hidden
-* Sensitive domains (e.g., workforce or confidential datasets) can remain undiscoverable, while broader datasets can be found in the catalogue
+* Sensitive domains (e.g., workforce or confidential datasets) can remain undiscoverable, while broader datasets can be found in the catalog
 
 ### How to Enable Discoverability on a Semantic Model:
 * Go to the semantic model settings
