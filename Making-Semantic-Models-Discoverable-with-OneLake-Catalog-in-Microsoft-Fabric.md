@@ -40,7 +40,7 @@ This ensures that business users can confidently build insights while the integr
 
 <img width="545" height="656" alt="image" src="https://github.com/user-attachments/assets/04baa510-cc5c-483d-9d0b-9c15efab2a9f" />
 
-> This dialog box displays the access‑granting options for a semantic model. It shows the selected user (“Test Account – Ivy”) and provides three permission settings: the ability to modify the model, to share it, and to build content using its data.
+> This dialog box displays the access‑granting options for a semantic model. It shows the selected user and provides three permission settings: the ability to modify the model, to share it, and to build content using its data.
 
 # Building Trust Through Endorsement
 Accessibility alone is not enough, as users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
@@ -174,3 +174,5 @@ By combining these capabilities, Fabric enables a modern data operating model:
 * https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
 * https://learn.microsoft.com/en-gb/fabric/governance/onelake-catalog-overview?toc=%2Fpower-bi%2Fconnect-data%2Ftoc.json&bc=%2Fpower-bi%2Fconnect-data%2Fbreadcrumb%2Ftoc.json
 * https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-discovery#how-to-set-up-semantic-model-discovery-in-an-organization
+
+> Disclaimer: This content was accurate at the time of initial publication. Microsoft Fabric features and capabilities may have evolved since then.
