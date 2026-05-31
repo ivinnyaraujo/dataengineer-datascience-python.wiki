@@ -1,8 +1,6 @@
 # Introduction
 
-In modern data-driven organisations, one of the biggest challenges is balancing accessibility of data with strong governance controls. Business users want to easily find and use trusted data, while data teams must ensure consistency, quality, and security.
-
-Microsoft Fabric addresses this challenge with a powerful combination of semantic model (SM) sharing, OneLake Catalog discoverability, and governance features, enabling organisations to scale self-service analytics with good governance practices.
+In modern data-driven organisations, one of the biggest challenges is balancing accessibility of data with strong governance controls. Business users want to easily find and use trusted data, while data teams must ensure consistency, quality, and security. Microsoft Fabric addresses this challenge with a powerful combination of semantic model (SM) sharing, OneLake Catalog discoverability, and governance features, enabling organisations to scale self-service analytics with good governance practices.
 
 # The Data Accessibility vs. Governance Dilemma
 
@@ -40,7 +38,7 @@ This ensures that business users can confidently build insights while the integr
 
 <img width="545" height="656" alt="image" src="https://github.com/user-attachments/assets/04baa510-cc5c-483d-9d0b-9c15efab2a9f" />
 
-> This dialog box displays the access‑granting options for a semantic model. It shows the selected user and provides three permission settings: the ability to modify the model, to share it, and to build content using its data.
+> The image above shows the access‑granting options for a semantic model. It shows the selected user and provides three permission settings: (a) the ability to modify the model, (b) to share it, and to (c) build content using its data.
 
 # Building Trust Through Endorsement
 Accessibility alone is not enough, as users also need to know which data to trust. Fabric provides endorsement mechanisms such as:
