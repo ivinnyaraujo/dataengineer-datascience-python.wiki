@@ -478,6 +478,7 @@ Running Hadoop and Spark yourself is a bit like building your own kitchen. You p
  
 <img width="940" height="513" alt="image" src="https://github.com/user-attachments/assets/0025f756-5e87-476d-b9ea-3da86710876e" />
 <img width="940" height="513" alt="image" src="https://github.com/user-attachments/assets/5aa70f2d-7379-413a-8f8b-3762fa5cd8f8" />
+
 ### Databricks: the professional chef's kitchen
  
 Databricks was created by the engineers who originally built Apache Spark, with the aim of getting the most out of Spark in a managed cloud platform.
