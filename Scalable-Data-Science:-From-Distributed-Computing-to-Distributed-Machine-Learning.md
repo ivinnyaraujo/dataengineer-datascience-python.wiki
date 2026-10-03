@@ -475,7 +475,10 @@ The map and reduce ideas are still there (`map` and `reduceByKey`), but it takes
 | **Main improvement** | None, this is the baseline | Development efficiency | Development efficiency, plus table structure | Both development and computational efficiency |
 | **Runs as** | MapReduce | MapReduce jobs | MapReduce jobs | In-memory Spark jobs |
 | **Intermediate data** | Written to disk | Written to disk | Written to disk | Kept in memory where possible |
- 
+
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/71fd26d8-2b0d-4fed-b308-cd33610d5389" />
+
 ---
  
 ## 19. Managed Platforms: Databricks and Microsoft Fabric
