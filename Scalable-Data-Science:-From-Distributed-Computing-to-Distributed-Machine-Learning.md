@@ -27,6 +27,7 @@ It is written for data scientists, analysts and engineers who know their way aro
 11. [How HDFS and MapReduce Work Together](#11-how-hdfs-and-mapreduce-work-together)
 12. [The Hadoop Ecosystem](#12-the-hadoop-ecosystem)
 13. [Why MapReduce Fell Out of Favour](#13-why-mapreduce-fell-out-of-favour)
+
 **From MapReduce to Spark**
  
 14. [Developer Time vs Compute Time](#14-developer-time-vs-compute-time)
@@ -466,18 +467,8 @@ counts.saveAsTextFile("output")
 ```
  
 The map and reduce ideas are still there (`map` and `reduceByKey`), but it takes five lines, and the intermediate data stays in memory.
- 
-### Which tool for which job
- 
-| | Hadoop MapReduce | Pig | Hive | Spark |
-|---|------------------|-----|------|-------|
-| **You write** | Java | Pig Latin | HiveQL (SQL-like) | Python, Scala, R, SQL, Java |
-| **Main improvement** | None, this is the baseline | Development efficiency | Development efficiency, plus table structure | Both development and computational efficiency |
-| **Runs as** | MapReduce | MapReduce jobs | MapReduce jobs | In-memory Spark jobs |
-| **Intermediate data** | Written to disk | Written to disk | Written to disk | Kept in memory where possible |
 
-
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/71fd26d8-2b0d-4fed-b308-cd33610d5389" />
+<img width="1000" height="700" alt="summary" src="https://github.com/user-attachments/assets/6a7280d5-db3f-45b7-a34d-bf4d02a77ddc" />
 
 ---
  
