@@ -1,6 +1,6 @@
 Data science works fine on a laptop until the data stops fitting on one. Loading a CSV into memory or training a model on a single CPU are habits that break down quickly once datasets get large, and the work has to be spread across many machines.
  
-This wiki is a set of course notes on **scalable data science**. We start with the principles of distributed computing, move on to statistical modelling, and finish with distributed machine learning applied to real problems. The course is practical: the idea is to learn by experimenting with large datasets and solving real-world problems, and all the computing resources are available online through a remote desktop, so you don't need a powerful machine of your own.
+This article covers scalable data science: working with data that no longer fits on one machine. It begins with the principles of distributed computing, then covers statistical modelling at scale, and ends with distributed machine learning for real-world problems.
  
 The page is organised in parts:
  
@@ -68,7 +68,8 @@ In practice this gives a team a few things:
 - **Scaling is predictable.** When the data doubles, you add machines instead of redesigning the pipeline.
 - **Failures are expected, not fatal.** Real clusters lose machines regularly, and distributed frameworks are built to carry on regardless.
 - **Cost is easier to control.** A cluster of commodity or cloud machines is usually cheaper than one very large specialist server, and a cloud cluster can be started for a job and shut down afterwards.
-The pattern running through this whole course is the same: partition the data, process the partitions in parallel, then combine the results. It sits behind Spark DataFrames, distributed SQL engines and large-scale machine learning.
+
+One pattern shows up again and again in scalable data science: partition the data, process the partitions in parallel, then combine the results. You'll see it in Hadoop MapReduce, Spark DataFrames, distributed SQL engines and large-scale machine learning. Once you recognise it, new tools are much easier to pick up, because most of them are variations on the same three steps.
  
 ---
  
