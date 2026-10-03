@@ -1,74 +1,65 @@
-Data science works fine on a laptop until the data stops fitting on one. Loading a CSV into memory or training a model on a single CPU are habits that break down quickly once datasets get large, and the work has to be spread across many machines.
+Data science works fine on a laptop until the data stops fitting on one. Loading a CSV into memory or training a model on a single CPU are habits that break down quickly once datasets get large. The jobs start running out of memory, the overnight run takes two days, and the work has to be spread across many machines.
  
-This article covers scalable data science: working with data that no longer fits on one machine. It begins with the principles of distributed computing, then covers statistical modelling at scale, and ends with distributed machine learning for real-world problems.
+This article is a practical guide to **scalable data science**: working with data that no longer fits on one machine. It starts with how distributed computing works and why it exists, looks at how the tooling evolved from Hadoop to Spark and today's managed platforms, and then moves on to statistical modelling at scale and distributed machine learning for real-world problems.
  
-The page is organised in parts:
+It is written for data scientists, analysts and engineers who know their way around data but are new to working on clusters.
  
-- **Part 1: Principles of distributed computing.** What a cluster is, why we need one, and how Hadoop (HDFS, MapReduce, YARN) works.
-- **Part 2: Beyond MapReduce.** Why plain MapReduce is awkward to use and slow, and how Pig, Hive and Spark improve on it. This part also covers how modern platforms such as Databricks and Microsoft Fabric build on the same ideas.
-- **Part 3: Statistical modelling at scale** *(to be added)*
-- **Part 4: Distributed machine learning and real-world applications** *(to be added)*
+**What's covered**
+ 
+- **Foundations:** what a cluster is, why teams need one, and how Hadoop (HDFS, MapReduce, YARN) works.
+- **From MapReduce to Spark:** why plain MapReduce is slow and awkward to work with, and how Pig, Hive and Spark improve on it. It also covers how Databricks and Microsoft Fabric build on the same ideas.
+- **Statistical modelling at scale** *(coming soon)*
+- **Distributed machine learning in practice** *(coming soon)*
 ## Table of Contents
  
-**Part 1: Principles of distributed computing**
+**Foundations**
  
-1. [Why Distributed Computing Matters for Data Science](#1-why-distributed-computing-matters-for-data-science)
+1. [Why Teams Move to Distributed Computing](#1-why-teams-move-to-distributed-computing)
 2. [What Makes Data "Big"?](#2-what-makes-data-big)
-3. [Why One Machine Is Not Enough](#3-why-one-machine-is-not-enough)
-4. [What Distributed Computing Is](#4-what-distributed-computing-is)
-5. [Design Considerations](#5-design-considerations-for-distributed-systems)
+3. [The Limits of a Single Machine](#3-the-limits-of-a-single-machine)
+4. [What Distributed Computing Actually Is](#4-what-distributed-computing-actually-is)
+5. [Design Principles](#5-design-principles)
 6. [Anatomy of a Cluster](#6-anatomy-of-a-cluster)
-7. [Hadoop Overview](#7-hadoop-overview)
+7. [Hadoop at a Glance](#7-hadoop-at-a-glance)
 8. [HDFS: Distributed Storage](#8-hdfs-distributed-storage)
 9. [MapReduce: Distributed Processing](#9-mapreduce-distributed-processing)
 10. [YARN: Resource Management](#10-yarn-resource-management)
 11. [How HDFS and MapReduce Work Together](#11-how-hdfs-and-mapreduce-work-together)
 12. [The Hadoop Ecosystem](#12-the-hadoop-ecosystem)
-13. [Limitations of Hadoop MapReduce](#13-limitations-of-hadoop-mapreduce)
-**Part 2: Beyond MapReduce**
+13. [Why MapReduce Fell Out of Favour](#13-why-mapreduce-fell-out-of-favour)
+**From MapReduce to Spark**
  
-14. [Two Kinds of Efficiency](#14-two-kinds-of-efficiency)
-15. [Where Hadoop MapReduce Falls Short](#15-where-hadoop-mapreduce-falls-short)
+14. [Developer Time vs Compute Time](#14-developer-time-vs-compute-time)
+15. [Where MapReduce Hurts](#15-where-mapreduce-hurts)
 16. [Apache Pig](#16-apache-pig)
 17. [Apache Hive](#17-apache-hive)
 18. [Apache Spark](#18-apache-spark)
-19. [Modern Platforms: Databricks and Microsoft Fabric](#19-modern-platforms-databricks-and-microsoft-fabric)
+19. [Managed Platforms: Databricks and Microsoft Fabric](#19-managed-platforms-databricks-and-microsoft-fabric)
 [Key Takeaways](#key-takeaways) | [Glossary](#glossary)
  
 ---
  
-## What you should be able to do after Parts 1 and 2
+# Foundations
  
-- Explain why distributed computing is needed for scalable data science.
-- Describe the key ideas behind distributed systems: clusters, replication, fault tolerance, scalability and transparency.
-- Explain how MapReduce works using a concrete example, and change a simple example to compute something different.
-- Describe how HDFS stores data and how YARN and MapReduce process it.
-- Explain the difference between development efficiency and computational efficiency, and say where Hadoop MapReduce is weak on each.
-- Compare Pig, Hive and Spark at a high level, and read a short example in each to work out what it computes.
----
+## 1. Why Teams Move to Distributed Computing
  
-# Part 1: Principles of distributed computing
- 
-## 1. Why Distributed Computing Matters for Data Science
- 
-A typical data science workflow has several stages, and **each one hits a wall as the data grows**:
+Every stage of a data science workflow hits a wall as the data grows:
  
 | Stage | On a single machine | With distributed computing |
 |-------|---------------------|----------------------------|
-| **Ingestion and storage** | Data must fit on one disk; one disk failure can lose everything. | Data is split across many machines and replicated, so storage grows by adding nodes. |
-| **Cleaning and feature engineering** | Operations run on one CPU and the dataset must fit in memory. | The same transformations run in parallel over partitions of the data. |
+| **Ingestion and storage** | Data must fit on one disk, and one disk failure can lose everything. | Data is split across many machines and replicated, so storage grows by adding nodes. |
+| **Cleaning and feature engineering** | Runs on one CPU, and the dataset must fit in memory. | The same transformations run in parallel over partitions of the data. |
 | **Exploration and aggregation** | Group-bys and joins on billions of rows run out of memory or take hours. | Aggregations and joins are computed in parallel and combined. |
-| **Model training** | Training time grows with data size; large datasets may not load at all. | Training is parallelised across partitions, or hyperparameter searches run concurrently. |
+| **Model training** | Training time grows with data size, and large datasets may not load at all. | Training is parallelised across partitions, or hyperparameter searches run concurrently. |
 | **Scoring and deployment** | Batch scoring of large datasets is slow. | Scoring is spread across the cluster. |
  
-In practice this gives a team a few things:
+In practice, moving to a cluster gives a team a few things:
  
 - **You can use all of the data**, not just a sample that fits in memory. More data often improves a model, especially for rare events and long-tail behaviour.
 - **You get answers sooner.** A job that takes ten hours on one machine can finish in minutes on a big enough cluster.
 - **Scaling is predictable.** When the data doubles, you add machines instead of redesigning the pipeline.
 - **Failures are expected, not fatal.** Real clusters lose machines regularly, and distributed frameworks are built to carry on regardless.
 - **Cost is easier to control.** A cluster of commodity or cloud machines is usually cheaper than one very large specialist server, and a cloud cluster can be started for a job and shut down afterwards.
-
 One pattern shows up again and again in scalable data science: partition the data, process the partitions in parallel, then combine the results. You'll see it in Hadoop MapReduce, Spark DataFrames, distributed SQL engines and large-scale machine learning. Once you recognise it, new tools are much easier to pick up, because most of them are variations on the same three steps.
  
 ---
@@ -84,9 +75,9 @@ Big data is usually described with four characteristics, known as the **4 Vs**.
 | **Variety** | The range of formats: structured (tables), semi-structured (JSON, XML, logs) and unstructured (text, images, video). | A social network storing text, photos, videos and relationship graphs. |
 | **Veracity** | How accurate and trustworthy the data is. | User-generated content that may be wrong, duplicated or malicious. |
  
-> **Why veracity matters for data science:** more data usually means lower quality, especially when it comes from sources you don't control, like social media or video-sharing sites. A model trained on poor data gives poor predictions, no matter how much compute you throw at it.
+> **Don't ignore veracity.** More data usually means lower quality, especially when it comes from sources you don't control, like social media or video-sharing sites. A model trained on poor data gives poor predictions, no matter how much compute you throw at it.
  
-### Examples of big data by domain
+### Where big data comes from
  
 | Domain | Examples |
 |--------|----------|
@@ -96,13 +87,13 @@ Big data is usually described with four characteristics, known as the **4 Vs**.
 | **Sensor data** | Point cloud data such as LiDAR |
 | **Telecommunications** | Calls, messages and other communication records, network coverage data |
  
-E-commerce, finance and medicine are other common sources.
+E-commerce, finance and healthcare are other big sources.
  
 ---
  
-## 3. Why One Machine Is Not Enough
+## 3. The Limits of a Single Machine
  
-### Practical limits
+### Hardware ceilings
  
 A single machine can only be scaled so far in CPU, memory and storage. The physical size of transistors limits how many cores fit on one CPU and how much memory can be attached to one machine.
  
@@ -125,9 +116,11 @@ Standard interfaces connect the CPU, RAM and SSD, and the speed of those interfa
 | **Vertical scaling** (scale up) | Buy a bigger machine with more CPU, RAM and disk. | Hard physical ceiling, rapidly rising cost, a single point of failure. |
 | **Horizontal scaling** (scale out) | Add more machines and share the work. | Needs software to coordinate the machines, which is what distributed computing provides. |
  
+Scaling up is the easy first move, and it's often the right one for a while. Scaling out is what you do when the next bigger machine is too expensive or simply doesn't exist.
+ 
 ---
  
-## 4. What Distributed Computing Is
+## 4. What Distributed Computing Actually Is
  
 **Distributed computing** means spreading storage and computation across several connected machines (nodes) that cooperate on a task as if they were one system.
  
@@ -137,10 +130,12 @@ Two ideas sit at the centre:
 2. **Distributed processing:** send the computation to where the pieces live, work on them in parallel, then combine the results.
 ---
  
-## 5. Design Considerations for Distributed Systems
+## 5. Design Principles
  
-| Concept | The question it asks |
-|---------|----------------------|
+Whatever the tool, a distributed system is judged on the same handful of questions:
+ 
+| Principle | The question it asks |
+|-----------|----------------------|
 | **Reliability** | What happens when a machine, disk or network link fails? Can the system keep working without losing data? |
 | **Scalability** | Can we handle more data or load just by adding machines? |
 | **Concurrency** | Can many processes or users read and write at the same time without conflicts? |
@@ -172,9 +167,9 @@ flowchart TB
  
 ---
  
-## 7. Hadoop Overview
+## 7. Hadoop at a Glance
  
-**Apache Hadoop** is an open-source framework for storing and processing big data on clusters of commodity hardware. It was the first widely adopted implementation of these ideas, and a lot of modern tooling still follows its design. It has three core components:
+**Apache Hadoop** is an open-source framework for storing and processing big data on clusters of commodity hardware. It was the first widely adopted implementation of these ideas, and a lot of modern tooling still follows its design, so it's worth understanding even if you never run a Hadoop cluster yourself. It has three core components:
  
 | Component | Purpose |
 |-----------|---------|
@@ -273,7 +268,7 @@ the cat ran
 | **Shuffle and Sort** | `cat → [1,1]`, `ran → [1]`, `sat → [1]`, `the → [1,1]` |
 | **Reduce** | `(cat,2) (ran,1) (sat,1) (the,2)` |
  
-### Map and Reduce for data science tasks
+### Map and Reduce for everyday data science tasks
  
 | Task | Map step | Reduce step |
 |------|----------|-------------|
@@ -324,7 +319,7 @@ HDFS and MapReduce get around this by turning the physical blocks into **logical
  
 ## 12. The Hadoop Ecosystem
  
-Around the three core components there is a wider ecosystem of tools for managing, processing and analysing data. They are designed to be used together. We look at the first three in detail in Part 2.
+Around the three core components there is a wider ecosystem of tools for managing, processing and analysing data. They are designed to be used together. Pig, Hive and Spark get their own sections later in the article.
  
 | Tool | Purpose |
 |------|---------|
@@ -335,48 +330,46 @@ Around the three core components there is a wider ecosystem of tools for managin
  
 ---
  
-## 13. Limitations of Hadoop MapReduce
+## 13. Why MapReduce Fell Out of Favour
  
-MapReduce was groundbreaking, but it has well-known drawbacks, especially for data science work:
+MapReduce was groundbreaking, but anyone who ran it in production ran into the same problems, especially for data science work:
  
 - **Heavy disk I/O.** Intermediate results are written to disk between phases, which makes jobs slow.
 - **Poor fit for iterative workloads.** Machine learning and graph algorithms make repeated passes over the same data, and MapReduce re-reads it from disk every time.
 - **High latency.** It was built for batch processing, not real-time or interactive exploration.
 - **Verbose programming model.** Even simple jobs need a lot of boilerplate, and every problem has to be squeezed into map and reduce steps.
 - **Small files problem.** The NameNode keeps all metadata in memory, so millions of tiny files put it under strain.
-- **Operational complexity.** Setting up, tuning and maintaining a cluster is hard work.
+- **Operational overhead.** Setting up, tuning and maintaining a cluster takes real engineering effort.
 - **Single point of failure.** In a basic setup the NameNode is a single point of failure (HDFS High Availability mitigates this).
-Part 2 looks at how these problems were tackled, starting with the idea of efficiency.
+The rest of the article covers how the industry dealt with these problems.
  
 ---
  
-# Part 2: Beyond MapReduce
+# From MapReduce to Spark
  
-## 14. Two Kinds of Efficiency
+## 14. Developer Time vs Compute Time
  
-Before improving a framework, it helps to be clear about what "efficient" means. When you run a distributed job, where does the time go? Is it writing the code, or waiting for it to run? If you've done the Hadoop exercises, think back to which one took you longer.
- 
-There are two separate things to measure:
+When a distributed job is slow to deliver, the time is going to one of two places: writing the code, or waiting for it to run. Improving a framework means deciding which of those to attack first.
  
 | | Development efficiency | Computational efficiency |
 |---|------------------------|--------------------------|
-| **What it is** | How quickly and easily a developer can write, test and change code or jobs in a framework. | How well the framework uses CPU, memory and storage to get a result. |
+| **What it is** | How quickly and easily a developer can write, test and change jobs in a framework. | How well the framework uses CPU, memory and storage to get a result. |
 | **What helps** | High-level abstractions, friendly tools, simple development pipelines, and interfaces in languages people already know. | Less idle time, better data locality, less communication overhead, and good task allocation across worker nodes. |
 | **Who controls it** | Mostly the framework designers. | Both the framework and the developer using it. |
  
-The second point matters in practice: a well-designed framework can still run badly if the job is written badly.
+The second row matters in practice. A well-designed framework can still run badly if the job is written badly, so the person writing the job is part of the equation.
  
 ---
  
-## 15. Where Hadoop MapReduce Falls Short
+## 15. Where MapReduce Hurts
  
-### Development efficiency
+### Slow to write
  
 Hadoop's HDFS and MapReduce are both written in Java so they can run anywhere the JVM does. The downside is that even a single MapReduce job needs a fair amount of Java, and it gets worse as the calculation gets more complex. There are no high-level abstractions to cut the work down.
  
-Much of that code is boilerplate. What really changes from job to job is how the key is defined and how the values are produced and reduced. That is an obvious opening for either a higher-level abstraction or a tool that generates the Java for you.
+Much of that code is boilerplate. What really changes from job to job is how the key is defined and how the values are produced and reduced. That's an obvious opening for either a higher-level abstraction or a tool that generates the Java for you.
  
-### Computational efficiency
+### Slow to run
  
 Hadoop's MapReduce was designed for scalability first and efficiency second. That was deliberate: the main job at the time was handling the huge volumes of data behind search engines like Yahoo and Google.
  
@@ -384,7 +377,7 @@ Some of the choices made for scalability and reliability cost efficiency. The bi
  
 There are many ways to improve this. Most are about how data is distributed and kept in memory, and others are about how complex workflows get converted into MapReduce jobs.
  
-The next two frameworks, Pig and Hive, go after development efficiency. Spark goes after both, and changes how the underlying model is implemented.
+The next two tools, Pig and Hive, go after development time. Spark goes after both, and changes how the underlying model is implemented.
  
 ---
  
@@ -392,7 +385,7 @@ The next two frameworks, Pig and Hive, go after development efficiency. Spark go
  
 Pig was built to make MapReduce jobs easier to write. Instead of Java, you describe your data transformations in a scripting language called **Pig Latin**, which is shorter and more declarative: you say what you want done to the data rather than spelling out each step of how.
  
-Some key points:
+What to know about Pig:
  
 - Pig Latin scripts are translated automatically into one or more MapReduce jobs, so you never write the Java yourself.
 - The syntax was new, but it looks a lot like other data querying languages.
@@ -419,9 +412,9 @@ Hive takes a different angle. It gives you a relational database and data wareho
 - **HiveQL**, a query language modelled on SQL.
 You can store tables in HDFS and run relational queries on them in a distributed way. Because HiveQL is so close to SQL, people who already know SQL can get productive quickly, and many existing queries need only small changes.
  
-Some key points:
+What to know about Hive:
  
-- HiveQL covers much of standard SQL and adds extras for the distributed environment it runs in. It isn't a full drop-in replacement for a traditional database, though. Hive is built for large batch analytics, not for the fast, small, frequent transactions a normal application database handles.
+- HiveQL covers much of standard SQL and adds extras for the distributed environment it runs in. It isn't a drop-in replacement for a traditional database, though. Hive is built for large batch analytics, not for the fast, small, frequent transactions that an application database handles.
 - The metastore is separate from HDFS.
 - The table data itself still lives in HDFS, so it gets the same treatment as everything else there: fixed-size blocks replicated across the worker nodes.
 The same word count in HiveQL:
@@ -441,13 +434,13 @@ Both Pig and Hive make MapReduce easier to use, but neither changes how it works
  
 ## 18. Apache Spark
  
-Spark goes further. It is a general-purpose cluster computing framework that gives a more efficient implementation of the MapReduce model and deals with many of the limits we saw in Hadoop, Pig and Hive. On top of that it adds modules for streaming, relational queries, machine learning and graph processing. The main reason it is faster is simple: it keeps data **in memory** as much as it can, instead of writing intermediate results to disk after every step.
+Spark goes further. It is a general-purpose cluster computing framework that gives a more efficient implementation of the MapReduce model and deals with many of the limits of Hadoop, Pig and Hive. On top of that it adds modules for streaming, relational queries, machine learning and graph processing. The main reason it is faster is simple: it keeps data **in memory** as much as it can, instead of writing intermediate results to disk after every step.
  
 Spark still works with HDFS. It reads data stored there, runs on the same cluster resources (including under YARN), and shares the same goals of reliability, scalability and concurrency. As a reminder, HDFS stores data in fixed-size blocks (typically 128 MB), replicates each block, and keeps the copies on separate worker nodes so a node failure doesn't lose anything.
  
-Key points:
+What to know about Spark:
  
-- Spark itself is written in Scala and runs on the JVM, but it has solid interfaces in Python, R, Java, Scala and SQL (Spark SQL), among others.
+- Spark itself is written in Scala and runs on the JVM, but it has solid interfaces in Python, R, Java, Scala and SQL (Spark SQL), among others. That means most data teams can use it in a language they already know.
 - It keeps data in memory where possible to improve computational efficiency.
 - One engine covers batch jobs, SQL, streaming, machine learning and graphs, so you don't need a different tool for each.
 ```mermaid
@@ -457,7 +450,7 @@ flowchart LR
     C --> D[Write result]
 ```
  
-Compare that with MapReduce, which would write to HDFS between every one of those steps.
+MapReduce would write to HDFS between every one of those steps.
  
 The word count in PySpark:
  
@@ -472,9 +465,9 @@ counts = (lines
 counts.saveAsTextFile("output")
 ```
  
-The map and reduce ideas are all still there (`map` and `reduceByKey`), but it's five lines, and the intermediate data stays in memory. We will go through Spark's components, abstractions and programming interfaces properly in the next part.
+The map and reduce ideas are still there (`map` and `reduceByKey`), but it takes five lines, and the intermediate data stays in memory.
  
-### Comparing the four
+### Which tool for which job
  
 | | Hadoop MapReduce | Pig | Hive | Spark |
 |---|------------------|-----|------|-------|
@@ -485,20 +478,19 @@ The map and reduce ideas are all still there (`map` and `reduceByKey`), but it's
  
 ---
  
-## 19. Modern Platforms: Databricks and Microsoft Fabric
+## 19. Managed Platforms: Databricks and Microsoft Fabric
  
-One way to picture it: Hadoop plus raw Spark is a **do-it-yourself kitchen**. You build the shelves (HDFS), buy the blenders (Spark) and wire everything up yourself. Databricks and Microsoft Fabric are the cloud-managed "restaurant" versions of that kitchen, so data scientists can concentrate on the data instead of the infrastructure.
+Running Hadoop and Spark yourself is a bit like building your own kitchen. You put up the shelves (HDFS), buy the blenders (Spark) and wire everything together. Databricks and Microsoft Fabric are the cloud-managed, "restaurant" versions of that kitchen, so data teams can concentrate on the data instead of the infrastructure.
  
 <img width="940" height="513" alt="image" src="https://github.com/user-attachments/assets/0025f756-5e87-476d-b9ea-3da86710876e" />
 <img width="940" height="513" alt="image" src="https://github.com/user-attachments/assets/5aa70f2d-7379-413a-8f8b-3762fa5cd8f8" />
-
 ### Databricks: the professional chef's kitchen
  
 Databricks was created by the engineers who originally built Apache Spark, with the aim of getting the most out of Spark in a managed cloud platform.
  
 - **Storage: Delta Lake.** Instead of HDFS, data sits in cloud storage managed by Delta Lake, which tracks changes automatically and gives ACID transaction guarantees that protect against corrupted data.
 - **Engine: Photon.** A proprietary, vectorised query engine that runs the same kinds of workloads (SQL and DataFrame operations) noticeably faster than standard open-source Spark.
-- **Audience:** data engineers and AI/ML practitioners who want fine control over compute and performance.
+- **Best fit:** data engineers and AI/ML teams who want fine control over compute and performance.
 ### Microsoft Fabric: the all-in-one food court
  
 Fabric is Microsoft's unified analytics platform. The kitchen, dining room and checkout counter are all part of one product.
@@ -506,8 +498,8 @@ Fabric is Microsoft's unified analytics platform. The kitchen, dining room and c
 - **Storage: OneLake.** One logical data lake for the whole organisation, often described as "OneDrive for data". Every workload shares the same data, so nothing needs copying between services.
 - **Engine: managed Spark.** Spark is built in and configured for you, so there are few settings to manage.
 - **Reporting: Power BI.** Integrated directly, so changes to the data show up in dashboards quickly.
-- **Audience:** analysts and business teams who want a simple workspace without managing infrastructure.
-### Comparison
+- **Best fit:** analysts and business teams who want a simple workspace without managing infrastructure.
+### Side by side
  
 | Feature | Hadoop + Spark (DIY) | Databricks | Microsoft Fabric |
 |---------|----------------------|------------|------------------|
@@ -517,7 +509,7 @@ Fabric is Microsoft's unified analytics platform. The kitchen, dining room and c
 | **Complexity** | High: you build and maintain everything | Medium: you tune the compute, they manage the machines | Low: fully managed SaaS |
 | **Best for** | Legacy and on-premises systems | Large-scale data engineering and AI/ML | Microsoft-centric teams wanting fast reporting |
  
-### Mapping the analogy to Hadoop concepts
+### Mapping the analogy back to Hadoop
  
 | Kitchen analogy | Technology |
 |-----------------|------------|
@@ -537,9 +529,9 @@ Fabric is Microsoft's unified analytics platform. The kitchen, dining room and c
 - **HDFS** stores data as replicated, fixed-size blocks across DataNodes, with the NameNode tracking the metadata.
 - **MapReduce** processes data in parallel: *Input → Split → Map → Shuffle and Sort → Reduce*.
 - **YARN** shares out cluster resources among competing jobs.
-- There are two kinds of efficiency to think about: **development efficiency** (how easy it is to write jobs) and **computational efficiency** (how well resources are used).
+- Frameworks are judged on **development efficiency** (how fast you can write jobs) and **computational efficiency** (how well they use resources).
 - **Pig** and **Hive** make MapReduce easier to write but still run on it. **Spark** changes the implementation itself by keeping data in memory.
-- Managed platforms such as **Databricks** and **Microsoft Fabric** package Spark so you can focus on the data rather than the cluster.
+- Managed platforms such as **Databricks** and **Microsoft Fabric** package Spark so teams can focus on the data rather than the cluster.
 ---
  
 ## Glossary
