@@ -5,7 +5,7 @@ Access should be managed through Microsoft Entra ID security groups wherever pos
 > **Important:** The options available may vary depending on your organisation's security policies, tenant settings and administrator permissions.
 
 
-## Before You Begin
+# Before You Begin
 
 Confirm that:
 
@@ -31,13 +31,13 @@ Internal users normally already have an account in the organisation's Microsoft 
 
 ---
 
-# 2. Add an External User
+## 2. Add an External User
 
 External users should normally be onboarded as guest users in the organisation's Microsoft Entra tenant.
 
 The external user can sign in using their existing identity. A guest user record is created in the host tenant and can then be added to security groups or assigned access to applications.
 
-## Step 1: Open Microsoft Entra ID
+### Step 1: Open Microsoft Entra ID
 
 1. Sign in to the [Microsoft Entra admin centre](https://entra.microsoft.com).
 2. Select **Entra ID**.
@@ -46,7 +46,7 @@ The external user can sign in using their existing identity. A guest user record
 
 ---
 
-## Step 2: Check Whether the User Already Exists
+### Step 2: Check Whether the User Already Exists
 
 1. Search using the external user's full email address.
 2. Review the search results to avoid creating a duplicate guest account.
@@ -59,7 +59,7 @@ Follow the appropriate path:
 
 ---
 
-## Step 3: Invite the External User
+### Step 3: Invite the External User
 
 1. On the **All users** page, select **New user**.
 2. Select **Invite external user**.
@@ -71,7 +71,7 @@ Follow the appropriate path:
 
 The external user should receive an invitation and sign in using their existing identity. A separate internal organisation account is not normally required for a Microsoft Entra B2B guest user.
 
-## Step 4: Assign Access
+### Step 4: Assign Access
 
 After the guest account has been created or confirmed:
 
@@ -89,7 +89,7 @@ After the guest account has been created or confirmed:
    - Row-level security role
 
 
-## Step 5: Ask the User to Test Access
+### Step 5: Ask the User to Test Access
 
 Provide the user with:
 
