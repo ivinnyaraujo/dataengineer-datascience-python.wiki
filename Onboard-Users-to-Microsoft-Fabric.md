@@ -44,10 +44,6 @@ The external user can sign in using their existing identity. A guest user record
 3. Under **Identity**, select **Users**.
 4. Select **All users**.
 
-## Image Placeholder
-
-> **Image 2: Open the Users page**
-
 ---
 
 ## Step 2: Check Whether the User Already Exists
@@ -61,16 +57,6 @@ Follow the appropriate path:
 - **User found:** Continue to #step-4-assign-access.
 - **User not found:** Continue to #step-3-invite-the-external-user.
 
-## Image Placeholder
-
-> **Image 3: Search for an existing user**
->
-> Show the search field containing a fictional email address, such as:
->
-> `external.user@example.com`
->
-> Do not include a real person's information.
-
 ---
 
 ## Step 3: Invite the External User
@@ -83,21 +69,7 @@ Follow the appropriate path:
 6. Review the details.
 7. Select **Invite**.
 
-The external user should receive an invitation and sign in using their existing identity.
-
-A separate internal organisation account is not normally required for a Microsoft Entra B2B guest user.
-
-## Image Placeholder
-
-> **Image 4: Invite an external user**
->
-> Show a generic invitation form using fictional details:
->
-> - **Email:** `external.user@example.com`
-> - **Display name:** `External User`
-> - **Invitation message:** `You have been invited to access a shared reporting application.`
-
----
+The external user should receive an invitation and sign in using their existing identity. A separate internal organisation account is not normally required for a Microsoft Entra B2B guest user.
 
 ## Step 4: Assign Access
 
@@ -116,35 +88,8 @@ After the guest account has been created or confirmed:
    - Semantic model permissions
    - Row-level security role
 
-## Image Placeholder
 
-> **Image 5: Add the guest user to a security group**
->
-> Show a generic group membership page with **Add members** highlighted.
->
-> Use fictional group names such as:
->
-> - `APP-Reporting-External-Viewers`
-> - `APP-Reporting-Regional-Access`
-> - `APP-Reporting-Administrators`
-
----
-
-## Step 5: Verify the Invitation and Access
-
-Before troubleshooting application access, confirm that:
-
-- The guest account appears under **All users**.
-- The external user has accepted the guest invitation.
-- The account is enabled.
-- The user belongs to the correct security group.
-- The security group has access to the required Fabric or Power BI content.
-- The user has been added to the appropriate application audience, if required.
-- The user has been assigned to the correct row-level security role, if required.
-
----
-
-## Step 6: Ask the User to Test Access
+## Step 5: Ask the User to Test Access
 
 Provide the user with:
 
@@ -154,109 +99,3 @@ Provide the user with:
 - Information about possible multifactor authentication prompts
 - A support contact
 - A brief explanation of the access granted
-
----
-
-# Access Confirmation Template
-
-**Subject: Access to the reporting application**
-
-Hi [User name],
-
-Your access to the reporting application has now been approved and configured.
-
-You can access the application using the link below:
-
-[Insert application link]
-
-When signing in for the first time, you may be asked to accept an invitation, review the organisation's terms of use or complete an identity verification step.
-
-Once signed in, refer to the application's landing page or information section for guidance on using the available reports.
-
-For access or data-related enquiries, please contact:
-
-[Insert support team or email address]
-
-Kind regards,  
-[Application or Support Team]
-
----
-
-# Troubleshooting
-
-## User Cannot Find the Invitation
-
-- Ask the user to check their junk or spam folder.
-- Confirm that the invitation was sent to the correct email address.
-- Check the guest account's invitation or redemption status.
-- Resend the invitation if your organisation's process permits it.
-
----
-
-## User Can Sign In but Cannot Open the Content
-
-Verify that:
-
-- Guest access is enabled in the Microsoft Fabric tenant settings.
-- The user belongs to any security group associated with the relevant tenant setting.
-- The user belongs to the correct application security group.
-- The security group or user has access to the application, report or workspace.
-- Required semantic model permissions have been assigned.
-- The user belongs to the appropriate row-level security role.
-- The content's capacity and licensing configuration supports the intended external access scenario.
-
----
-
-## User Can Open the Report but Cannot See Data
-
-Check:
-
-- Row-level security membership
-- Application audience membership
-- Permissions on the underlying semantic model
-- Whether the user is accessing the correct tenant
-- Whether the user is opening the correct report or application
-- Whether the intended data is available for that user's access level
-
----
-
-## Changes Are Not Visible Immediately
-
-- Ask the user to sign out and sign in again.
-- Confirm that the user selected the correct account.
-- Recheck the user's security group membership.
-- Review the application, report and semantic model permissions.
-- Follow your organisation's standard escalation process if access remains unavailable.
-
----
-
-# Security and Governance Guidelines
-
-- Apply least-privilege access.
-- Add users only to the security groups required for their role.
-- Avoid granting workspace access when application or report access is sufficient.
-- Use separate groups for different applications, customers, regions or access levels where appropriate.
-- Never include real user information in publicly shared screenshots.
-- Review external access regularly.
-- Remove access when it is no longer required.
-- Follow your organisation's identity, security, privacy, data-sharing and offboarding policies.
-- Use fictional names, email addresses and identifiers in training material.
-
----
-
-# Creating Generic Images and Screenshots
-
-To ensure screenshots do not contain an identifiable company footprint:
-
-- Use a fictional tenant name, such as **Example Organisation**.
-- Use fictional names, such as **Alex Taylor**.
-- Use example email addresses, such as `external.user@example.com`.
-- Use neutral security group names beginning with `APP-Reporting`.
-- Crop out browser profiles, favourites and bookmarks.
-- Remove tenant IDs, directory IDs and subscription IDs.
-- Remove company logos and branded navigation.
-- Blur or replace real names and email addresses.
-- Use numbered callouts rather than organisation-specific annotations.
-- Add the following note below each image:
-
-> **Example only. Your environment may differ.**
